@@ -4,11 +4,12 @@ import Hero from '../components/home/Hero';
 import FeatureGrid from '../components/home/FeatureGrid';
 import ArchitectureDiagram from '../components/home/ArchitectureDiagram';
 import ComparisonTable from '../components/home/ComparisonTable';
-import Testimonials from '../components/home/Testimonials';
+import BenchmarkSection from '../components/home/BenchmarkSection';
 import NewsletterCTA from '../components/home/NewsletterCTA';
 
-const title = 'MoroAI — Build Private AI. Own Your Models.';
-const description = 'Transform private organizational data into dependable, specialized local language models. 100% private, self-healing training engine, and one-click Ollama deployment.';
+const title = 'MoroAI — Data Hygiene, Eval Gates & SBOM Provenance for Fine-Tuning';
+const description =
+  'Add MI Guard data curation, pre-flight VRAM checks, deterministic eval gates, and SHA-256 provenance SBOMs on top of TRL, Unsloth, or Axolotl. Apache-2.0, local-first.';
 ---
 
 <BaseLayout title={title} description={description}>
@@ -17,7 +18,7 @@ const description = 'Transform private organizational data into dependable, spec
     <FeatureGrid client:visible />
     <ArchitectureDiagram client:visible />
     <ComparisonTable client:visible />
-    <Testimonials client:visible />
+    <BenchmarkSection client:visible />
     <NewsletterCTA client:visible />
   </div>
 </BaseLayout>

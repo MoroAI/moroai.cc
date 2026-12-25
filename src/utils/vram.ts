@@ -1,5 +1,5 @@
 // src/utils/vram.ts
-// Isomorphic VRAM calculator math — identical heuristics to MoroAI CLI recipe rules
+// Isomorphic VRAM calculator math — approximates single-GPU LoRA/QLoRA starting configs
 
 export const BASE_NF4_GB: Record<string, number> = {
   '0.5b': 0.75,

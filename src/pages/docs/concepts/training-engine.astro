@@ -23,7 +23,7 @@ const description = 'Deep dive into MoroAI five-level autonomous OOM recovery en
   </p>
   <ul>
     <li>
-      <strong>Burst Sequence Outliers (CUDA OOM):</strong> A mini-batch containing conversations with outlier token lengths (e.g. 3,800 tokens instead of the mean 1,200 tokens) causes quadratic attention memory consumption ($O(N^2)$), instantly crashing the PyTorch allocator.
+      <strong>Burst Sequence Outliers (CUDA OOM):</strong> A mini-batch containing conversations with outlier token lengths (e.g. 3,800 tokens instead of the mean 1,200 tokens) causes quadratic attention memory growth (<code>O(N^2)</code>), crashing the PyTorch allocator.
     </li>
     <li>
       <strong>Gradient Explosion / NaN Divergence:</strong> Mixed-precision (FP16/BF16) training on small datasets occasionally encounters extreme gradient norms, causing weights to turn into NaNs or training loss to spike by &gt;300%.
@@ -97,16 +97,12 @@ const description = 'Deep dive into MoroAI five-level autonomous OOM recovery en
 moro train --config ./moro.yaml --auto-heal
   </pre>
 
-  <h2>Live Recovery Log Stream</h2>
+  <h2>Illustrative Recovery Log Format</h2>
   <pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 font-mono text-xs text-purple-300 leading-relaxed">
-Step 420/1200 | Loss: 1.12 | VRAM: 7.9GB
-[WARN] CUDA OOM at step 421 (token length 3,840)
-[HEAL] Level 1: Flushed CUDA memory pool (Freed 820MB)
-[HEAL] Level 2: Micro-batch 2 -> 1, Accum 8 -> 16
-[RESUME] Checkpoint 400 reloaded
-Step 421/1200 | Loss: 1.11 | VRAM: 6.1GB (STABLE)
-Step 422/1200 | Loss: 1.09 | VRAM: 6.2GB
-[SUCCESS] Full training finished with 0 data loss
+[example] CUDA OOM intercepted at outlier batch
+[example] Level 1: torch.cuda.empty_cache() + gc
+[example] Level 2: Halve micro-batch, double gradient accumulation
+[example] Resume from last saved checkpoint
   </pre>
 
   <div class="not-prose mt-12 pt-6 border-t border-dark-800 flex items-center justify-between">

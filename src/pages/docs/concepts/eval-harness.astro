@@ -60,7 +60,7 @@ const description = 'Deterministic validation rules, semantic LLM accuracy, Wass
         <span class="text-xs font-mono text-gray-500">Weight: General Reasoning Guard</span>
       </div>
       <p class="text-gray-300 text-xs leading-relaxed">
-        Calculates the Earth Mover's (Wasserstein-1) distance between output embedding representations of the fine-tuned model versus the base foundation model on standard anchor prompts. If drift exceeds $W_1 > 0.05$, the model is flagged for catastrophic forgetting.
+        Calculates the Earth Mover's (Wasserstein-1) distance between output embedding representations of the fine-tuned model versus the base model on standard anchor prompts. If drift exceeds <code>W_1 &gt; 0.05</code> (configurable), the run is flagged for review.
       </p>
     </div>
 

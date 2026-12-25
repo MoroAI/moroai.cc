@@ -22,7 +22,7 @@ interface Props {
 
 const {
   title,
-  description = 'MoroAI — Local-First Private AI Model Adaptation Foundry',
+  description = 'MoroAI — MI Guard data hygiene, eval gates, and SHA-256 SBOM provenance for TRL, Unsloth, and Axolotl.',
   path = Astro.url.pathname,
   image,
   ogImage = image || `/og/${path === '/' ? 'home' : path.replace(/^\/|\/$/g, '').replace(/\//g, '__')}.png`,

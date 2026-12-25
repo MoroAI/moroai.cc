@@ -35,10 +35,10 @@
 
 This repository houses the source code for **[moroai.cc](https://moroai.cc)** — the public face of the MoroAI open-source project. It is engineered to:
 
-1. **Educate & Inspire**: Teach engineers how sovereign AI adaptation works without cloud APIs or data leakage.
-2. **Interactive Terminal Simulation**: Let developers experience the Moro CLI (`doctor`, `recipe suggest`, `train`, `deploy`) directly in the browser via an interactive React component island.
-3. **Comprehensive Documentation Hub**: 59+ static, lightning-fast routes covering Quickstarts, In-Depth Architectural Concepts, Complete CLI Reference, Production Cookbooks, and Mission Control UI guides.
-4. **Search Performance**: Rank #1 on search engines for *"local LLM fine-tuning"*, *"consumer GPU LoRA training"*, and *"zero-OOM adaptation"*.
+1. **Verifiable Positioning**: Presents MoroAI honestly as a data-hygiene (MI Guard), eval-gate, and SHA-256 SBOM provenance layer on top of TRL, Unsloth, Axolotl, and LLaMA-Factory — not a replacement for them.
+2. **Reproducible Benchmarks**: Hosts `/benchmarks/` and the standalone `/downloads/benchmark_mi_guard.py` script (stdlib `--smoke` mode + `LexGLUE / LEDGAR` dataset mode) with explicit failure cases and zero synthetic numbers.
+3. **Interactive Terminal Preview**: Illustrative CLI preview showing how `moro data build`, `moro recipe check`, `moro eval gate`, and `moro release sbom` wrap an existing fine-tuning stack.
+4. **Scope-Frozen v0.1.0 Documentation**: Multi-tier static documentation hub built with Astro 4, React 18, Tailwind CSS, and Pagefind search.
 
 ---
 
@@ -167,5 +167,5 @@ npx wrangler pages deploy dist --project-name moroai-website
 The website source code and all documentation content are licensed under the [Apache License 2.0](LICENSE).
 
 <div align="center">
-  <sub>Part of the MoroAI Sovereign Intelligence Project. © 2026 MoroAI Contributors.</sub>
+  <sub>MoroAI is an Apache-2.0 open-source project maintained by @aljagne. v0.1.0 is scope-frozen on new subsystems pending benchmark validation or real audit usage.</sub>
 </div>

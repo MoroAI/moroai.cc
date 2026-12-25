@@ -3,7 +3,7 @@ import DocsLayout from '../../../layouts/DocsLayout.astro';
 import { Terminal, ArrowRight, Cpu, CheckCircle2 } from 'lucide-react';
 
 const title = 'moro recipe — CLI Reference — MoroAI Documentation';
-const description = 'Recipe commands for MoroAI: generate and suggest zero-OOM hyperparameter configurations tailored to your GPU.';
+const description = 'Recipe commands for MoroAI: estimate GPU VRAM and generate starting hyperparameter configurations.';
 ---
 
 <DocsLayout title={title} description={description} currentSlug="/docs/cli/recipe/">
@@ -13,7 +13,7 @@ const description = 'Recipe commands for MoroAI: generate and suggest zero-OOM h
     </span>
     <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">moro recipe</h1>
     <p class="text-gray-400 text-base mt-2">
-      Simulate GPU memory consumption, audit hardware capabilities, and generate reproducible, zero-OOM training configurations.
+      Estimate GPU memory usage, inspect hardware capabilities, and generate starting training configurations (verify actual peak VRAM during training).
     </p>
   </div>
 

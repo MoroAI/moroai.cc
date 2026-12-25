@@ -74,12 +74,12 @@ export default function VramCalculator() {
             <h3 className="text-xl font-bold text-white tracking-tight">Interactive VRAM Predictor</h3>
           </div>
           <p className="text-xs text-gray-400 mt-1">
-            Exact formula parity with the MoroAI CLI recipe engine. Simulate consumer GPU memory down to the megabyte.
+            Analytical memory estimator for single-GPU configs. Verify actual peak VRAM on your hardware.
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs font-mono text-gray-400 bg-dark-950 px-3 py-1.5 rounded-xl border border-dark-800">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>Zero OOM Guarantee</span>
+          <span className="w-2 h-2 rounded-full bg-sky-400"></span>
+          <span>Pre-Flight VRAM Estimate</span>
         </div>
       </div>
 

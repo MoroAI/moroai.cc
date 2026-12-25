@@ -19,24 +19,23 @@ const description = 'Cryptographic Software Bill of Materials (SBOM), audit trai
 
   <h2>Cryptographic Bill of Materials (SBOM)</h2>
   <p>
-    Regulated industries cannot deploy black-box models without proof of training lineage. MoroAI automatically generates a signed JSON manifest for every release candidate:
+    MoroAI writes an unsigned JSON SHA-256 manifest linking dataset, recipe, evaluation output, and adapter weights (sign externally with your own key/cosign if your compliance policy requires signatures):
   </p>
 
   <pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 font-mono text-xs text-teal-300">
 {`{
-  "release_id": "rel_2026_09_28_01",
-  "model_name": "moro-enterprise:v1.0.0",
+  "schema_version": "1.1",
+  "signing": "unsigned-sha256",
+  "signature": null,
   "provenance": {
-    "dataset_sha256": "8f3b2049e0c19a0a...",
-    "recipe_sha256": "44ea1041b8a9018f...",
+    "dataset_sha256": "<sha256>",
+    "recipe_sha256": "<sha256>",
     "base_model": "Qwen/Qwen2.5-1.5B",
-    "checkpoint_sha256": "d9810a9c72e19a0f..."
+    "checkpoint_sha256": "<sha256>"
   },
   "evaluation_gate": {
     "passed": true,
-    "deterministic_rule_pass_rate": 1.0,
-    "drift_score_wasserstein": 0.021,
-    "eval_signature": "sig_rsa4096_d892a01"
+    "eval_report_sha256": "<sha256>"
   }
 }`}
   </pre>

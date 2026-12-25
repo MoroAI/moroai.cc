@@ -1,114 +1,42 @@
 import React from 'react';
-import { Check, X, Sparkles, HelpCircle } from 'lucide-react';
+import { Layers, Check, Terminal } from 'lucide-react';
 
-const rows = [
+const stacks = [
   {
-    feature: 'Data Quality & Curation',
-    moro: 'Epistemic + MI Guard',
-    moroHighlight: true,
-    axolotl: 'Basic filtering',
-    unsloth: 'None',
-    llamafactory: 'Basic regex',
-    detail: 'Preserves rare edge cases with information-theoretic mutual information guard.',
+    name: 'TRL (Hugging Face)',
+    strengths:
+      'Standard Hugging Face SFT, DPO, GRPO, and reward trainers with native Transformers/PEFT integration and active ecosystem maintenance.',
+    before:
+      'MI Guard data curation, rare edge-case audit log (mi_guard_audit.jsonl), analytical VRAM estimate, and dataset SHA-256.',
+    after:
+      'Deterministic regex/JSON schema assertions, Wasserstein drift report, and SHA-256 provenance SBOM linking data → recipe → weights.',
   },
   {
-    feature: 'Edge-Case Preservation',
-    moro: 'Guaranteed (MI Guard)',
-    moroHighlight: true,
-    axolotl: 'No',
-    unsloth: 'No',
-    llamafactory: 'No',
-    detail: 'Prevents rare but vital domain rules from being pruned during deduplication.',
+    name: 'Unsloth',
+    strengths:
+      'Fast custom Triton kernels, low-VRAM QLoRA fine-tuning on single GPUs, and built-in GGUF/Ollama export workflows.',
+    before:
+      'MI Guard curation before tokenization so domain edge cases survive dedup, plus dataset SHA-256 fingerprint and pre-flight check.',
+    after:
+      'Post-run deterministic eval gates, drift comparison against base model, and verifiable SBOM manifest attached to exported weights.',
   },
   {
-    feature: 'VRAM Pre-Flight Simulation',
-    moro: 'Exact Tensor Simulation',
-    moroHighlight: true,
-    axolotl: 'Manual Guesswork',
-    unsloth: 'VRAM Rule of Thumb',
-    llamafactory: 'None',
-    detail: 'Calculates memory requirements before launching to guarantee zero OOM aborts.',
+    name: 'Axolotl',
+    strengths:
+      'YAML-driven configs for multi-GPU, FSDP, DeepSpeed, LoRA/full fine-tuning, sequence packing, and rich trainer eval hooks.',
+    before:
+      'Curated JSONL output with preserved edge-case log and dataset hash pinned alongside your Axolotl YAML config.',
+    after:
+      'Config + dataset + checkpoint SHA-256 manifest (sbom.json) and deterministic rule assertions before promoting an adapter.',
   },
   {
-    feature: 'Autonomous OOM Auto-Recovery',
-    moro: '5-Step Autonomous Healing',
-    moroHighlight: true,
-    axolotl: 'Crashes on OOM',
-    unsloth: 'Crashes on OOM',
-    llamafactory: 'Crashes on OOM',
-    detail: 'Dynamically resizes micro-batches, flushes cache, and resumes without losing progress.',
-  },
-  {
-    feature: 'Loss-Spike Anomaly Rollback',
-    moro: 'Automated Checkpoint Revert',
-    moroHighlight: true,
-    axolotl: 'Manual',
-    unsloth: 'Manual',
-    llamafactory: 'Manual',
-    detail: 'Monitors loss telemetry in real-time; rolls back automatically if divergence occurs.',
-  },
-  {
-    feature: 'Multi-Layer Evaluation',
-    moro: 'Rules + Drift + LLM Judge',
-    moroHighlight: true,
-    axolotl: 'Loss metric only',
-    unsloth: 'Loss metric only',
-    llamafactory: 'Basic BLEU/ROUGE',
-    detail: 'Includes Wasserstein drift detection and deterministic assertions.',
-  },
-  {
-    feature: 'Adversarial Stress Testing',
-    moro: 'Built-in Perturbation Engine',
-    moroHighlight: true,
-    axolotl: 'No',
-    unsloth: 'No',
-    llamafactory: 'No',
-    detail: 'Injects syntactic typos and character swaps to test model stability.',
-  },
-  {
-    feature: 'Cryptographic Provenance (SBOM)',
-    moro: 'SHA-256 Manifest + Gate Audit',
-    moroHighlight: true,
-    axolotl: 'No',
-    unsloth: 'No',
-    llamafactory: 'No',
-    detail: 'Enterprise audit trail linking exact dataset hashes, recipes, and weights.',
-  },
-  {
-    feature: 'Interactive Mission Control UI',
-    moro: 'Real-time Web Dashboard',
-    moroHighlight: true,
-    axolotl: 'CLI only',
-    unsloth: 'CLI / Notebook',
-    llamafactory: 'Gradio demo',
-    detail: 'Modern browser UI for dataset uploads, training control, and comparison.',
-  },
-  {
-    feature: 'One-Click Local Deployment',
-    moro: 'Direct Ollama / GGUF Export',
-    moroHighlight: true,
-    axolotl: 'Manual conversion script',
-    unsloth: 'Manual llama.cpp steps',
-    llamafactory: 'Manual export commands',
-    detail: 'Quantizes to GGUF and registers into local Ollama in one command.',
-  },
-  {
-    feature: 'Continuous DPO Flywheel',
-    moro: 'Closed-Loop Feedback Mining',
-    moroHighlight: true,
-    axolotl: 'Separate DPO script',
-    unsloth: 'Manual dataset preparation',
-    llamafactory: 'Manual pairs',
-    detail: 'Automatically generates preference pairs from production interaction logs.',
-  },
-  {
-    feature: 'Plugin Architecture',
-    moro: 'Python setuptools entry_points',
-    moroHighlight: true,
-    axolotl: 'Hardcoded scripts',
-    unsloth: 'Proprietary core',
-    llamafactory: 'Forks required',
-    detail: 'Extend data loaders, custom evaluators, and deployment targets cleanly.',
+    name: 'LLaMA-Factory',
+    strengths:
+      'Broad model family and post-training method coverage with an accessible CLI and Gradio WebUI for fast experimentation.',
+    before:
+      'Reproducible edge-case-safe dataset curation and pre-run SHA-256 pinning prior to launching WebUI or CLI jobs.',
+    after:
+      'External deterministic eval gate, distribution drift report, and immutable provenance manifest outside the training UI.',
   },
 ];
 
@@ -117,113 +45,109 @@ export default function ComparisonTable() {
     <section className="py-24 sm:py-32 bg-dark-950 relative" id="comparison">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="text-xs sm:text-sm font-bold tracking-widest text-moro-400 uppercase bg-moro-500/10 border border-moro-500/20 px-3 py-1 rounded-full mb-4 inline-block">
-            Competitive Matrix
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <span className="text-xs sm:text-sm font-bold tracking-widest text-moro-400 uppercase bg-moro-500/10 border border-moro-500/20 px-3 py-1 rounded-full mb-4 inline-flex items-center gap-1.5">
+            <Layers className="w-3.5 h-3.5" />
+            <span>Stack Integration</span>
           </span>
           <h2 className="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-6">
-            Why Teams Choose MoroAI
+            Drop-In Reliability &amp; Audit Layer — Not a Replacement
           </h2>
           <p className="text-base sm:text-lg text-gray-300 leading-relaxed">
-            Other tools are mere training wrappers. MoroAI is a complete, self-healing,
-            auditable adaptation foundry engineered for dependable local production.
+            TRL, Unsloth, Axolotl, and LLaMA-Factory are mature, widely used training engines. Keep
+            the trainer you already run and wrap it with MoroAI for edge-case-safe data hygiene,
+            deterministic eval gates, and cryptographic SBOM provenance.
           </p>
         </div>
 
         {/* Mobile Swipe Cue */}
         <div className="sm:hidden flex items-center justify-between text-[11px] text-gray-400 font-mono mb-3 px-1">
-          <span className="flex items-center gap-1.5 text-moro-400">
-            <span>← Swipe horizontally to compare →</span>
-          </span>
+          <span className="text-moro-400">← Swipe horizontally to view full table →</span>
           <span className="bg-dark-900 border border-dark-800 px-2 py-0.5 rounded text-[10px] text-gray-300">
-            MoroAI vs 3 Tools
+            4 Stacks
           </span>
         </div>
 
-        {/* Comparison Table */}
-        <div className="overflow-x-auto rounded-2xl border border-dark-800 bg-dark-900/60 shadow-2xl backdrop-blur-xl -mx-4 sm:mx-0 scroll-smooth">
-          <table className="w-full text-left border-separate border-spacing-0 min-w-[700px] sm:min-w-[760px]">
+        {/* Integration Table */}
+        <div className="overflow-x-auto rounded-2xl border border-dark-800 bg-dark-900/60 shadow-2xl backdrop-blur-xl mb-10">
+          <table
+            aria-label="How MoroAI integrates with TRL, Unsloth, Axolotl, and LLaMA-Factory"
+            className="w-full text-left border-separate border-spacing-0 min-w-[740px]"
+          >
             <thead>
               <tr className="bg-dark-900/95 text-xs sm:text-sm">
-                <th className="py-4 sm:py-5 px-4 sm:px-6 font-semibold text-gray-300 w-2/5 sm:w-1/3 sticky left-0 z-20 bg-dark-950 sm:bg-dark-900/95 border-b border-r border-dark-800 backdrop-blur-md">
-                  Capability
+                <th
+                  scope="col"
+                  className="py-4 sm:py-5 px-4 sm:px-6 font-semibold text-gray-200 w-[18%] sticky left-0 z-20 bg-dark-950 sm:bg-dark-900/95 border-b border-r border-dark-800"
+                >
+                  Trainer / Stack
                 </th>
-                <th className="py-4 sm:py-5 px-4 sm:px-6 font-extrabold text-moro-400 bg-moro-500/10 border-b border-x border-moro-500/30 text-center w-1/4">
-                  <div className="inline-flex items-center gap-1.5">
-                    <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-moro-400" />
-                    <span>MoroAI</span>
-                  </div>
-                  <div className="text-[10px] sm:text-[11px] font-normal text-moro-300/80 font-mono mt-0.5">
-                    Full Platform
-                  </div>
+                <th
+                  scope="col"
+                  className="py-4 sm:py-5 px-4 sm:px-6 font-semibold text-gray-300 border-b border-dark-800 w-[28%]"
+                >
+                  What It Does Best (Keep Using It)
                 </th>
-                <th className="py-4 sm:py-5 px-3 sm:px-4 font-semibold text-gray-400 text-center border-b border-dark-800">
-                  Axolotl
+                <th
+                  scope="col"
+                  className="py-4 sm:py-5 px-4 sm:px-6 font-bold text-cyan-300 bg-cyan-500/5 border-b border-x border-dark-800 w-[27%]"
+                >
+                  Before Training (MoroAI Adds)
                 </th>
-                <th className="py-4 sm:py-5 px-3 sm:px-4 font-semibold text-gray-400 text-center border-b border-dark-800">
-                  Unsloth
-                </th>
-                <th className="py-4 sm:py-5 px-3 sm:px-4 font-semibold text-gray-400 text-center border-b border-dark-800">
-                  LLaMA-Factory
+                <th
+                  scope="col"
+                  className="py-4 sm:py-5 px-4 sm:px-6 font-bold text-emerald-300 bg-emerald-500/5 border-b border-dark-800 w-[27%]"
+                >
+                  After Training (MoroAI Adds)
                 </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-dark-800/80 text-xs sm:text-sm">
-              {rows.map((row) => (
-                <tr key={row.feature} className="hover:bg-dark-800/40 transition-colors">
-                  {/* Sticky Feature & detail column */}
-                  <td className="py-3.5 sm:py-4 px-4 sm:px-6 sticky left-0 z-10 bg-dark-950/95 sm:bg-dark-900/95 border-r border-b border-dark-800/80 backdrop-blur-md">
-                    <div className="font-semibold text-white mb-0.5 text-xs sm:text-sm">{row.feature}</div>
-                    <div className="text-[11px] text-gray-400 hidden sm:block">{row.detail}</div>
+            <tbody className="text-xs sm:text-sm">
+              {stacks.map((stack) => (
+                <tr key={stack.name} className="hover:bg-dark-800/40 transition-colors align-top">
+                  <th
+                    scope="row"
+                    className="py-4 sm:py-5 px-4 sm:px-6 font-bold text-white sticky left-0 z-10 bg-dark-950/95 sm:bg-dark-900/95 border-r border-b border-dark-800/80 whitespace-nowrap"
+                  >
+                    {stack.name}
+                  </th>
+                  <td className="py-4 sm:py-5 px-4 sm:px-6 text-gray-300 leading-relaxed border-b border-dark-800/80">
+                    {stack.strengths}
                   </td>
-
-                  {/* MoroAI Column */}
-                  <td className="py-3.5 sm:py-4 px-4 sm:px-6 bg-moro-500/5 border-x border-b border-moro-500/20 text-center">
-                    <span className="inline-flex items-center gap-1 sm:gap-1.5 font-bold text-moro-300 text-xs sm:text-sm">
-                      <Check className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400 shrink-0" />
-                      <span>{row.moro}</span>
-                    </span>
+                  <td className="py-4 sm:py-5 px-4 sm:px-6 text-gray-300 leading-relaxed bg-cyan-500/[0.03] border-x border-b border-dark-800/80">
+                    <div className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                      <span>{stack.before}</span>
+                    </div>
                   </td>
-
-                  {/* Axolotl */}
-                  <td className="py-3.5 sm:py-4 px-3 sm:px-4 text-center text-gray-400 border-b border-dark-800/80">
-                    {row.axolotl === 'No' ? (
-                      <span className="inline-flex items-center gap-1 text-red-400/80">
-                        <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>No</span>
-                      </span>
-                    ) : (
-                      <span>{row.axolotl}</span>
-                    )}
-                  </td>
-
-                  {/* Unsloth */}
-                  <td className="py-3.5 sm:py-4 px-3 sm:px-4 text-center text-gray-400 border-b border-dark-800/80">
-                    {row.unsloth === 'No' || row.unsloth === 'None' ? (
-                      <span className="inline-flex items-center gap-1 text-red-400/80">
-                        <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>{row.unsloth}</span>
-                      </span>
-                    ) : (
-                      <span>{row.unsloth}</span>
-                    )}
-                  </td>
-
-                  {/* LLaMA-Factory */}
-                  <td className="py-3.5 sm:py-4 px-3 sm:px-4 text-center text-gray-400 border-b border-dark-800/80">
-                    {row.llamafactory === 'No' ? (
-                      <span className="inline-flex items-center gap-1 text-red-400/80">
-                        <X className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                        <span>No</span>
-                      </span>
-                    ) : (
-                      <span>{row.llamafactory}</span>
-                    )}
+                  <td className="py-4 sm:py-5 px-4 sm:px-6 text-gray-300 leading-relaxed bg-emerald-500/[0.03] border-b border-dark-800/80">
+                    <div className="flex items-start gap-2">
+                      <Check className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                      <span>{stack.after}</span>
+                    </div>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
+        </div>
+
+        {/* Wrap Your Existing Script Snippet */}
+        <div className="max-w-4xl mx-auto rounded-2xl border border-dark-800 bg-dark-900/70 overflow-hidden shadow-xl">
+          <div className="flex items-center justify-between px-4 sm:px-6 py-3 bg-dark-950 border-b border-dark-800 text-xs font-mono text-gray-400">
+            <span className="flex items-center gap-2">
+              <Terminal className="w-4 h-4 text-moro-400" />
+              <span>Wrap Your Existing Script (illustrative example)</span>
+            </span>
+            <span className="text-gray-500">bash</span>
+          </div>
+          <pre className="p-4 sm:p-6 bg-dark-950 font-mono text-xs sm:text-[13px] text-sky-300 overflow-x-auto leading-relaxed">
+            <code>{`pip install moroai
+moro data build --source ./compliance.jsonl --mi-guard --out ./compiled
+moro recipe check --model Qwen/Qwen2.5-7B --stack unsloth
+python train_unsloth.py --data ./compiled/curated.jsonl --out ./out/adapter  # or axolotl / trl
+moro eval gate --adapter ./out/adapter --suite ./eval_rules.yaml && moro release sbom --weights ./out/adapter`}</code>
+          </pre>
         </div>
       </div>
     </section>

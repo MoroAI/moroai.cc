@@ -2,8 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { Check, Sparkles, ArrowRight, ShieldCheck, HelpCircle, Terminal } from 'lucide-react';
 
-const title = 'MoroAI Pricing — 100% Free Open-Source & Enterprise Support';
-const description = 'MoroAI is free and open-source under the Apache 2.0 license. Explore enterprise support for air-gapped deployments and custom hardware clusters.';
+const title = 'MoroAI Licensing — Apache-2.0 Open Source & Direct Support';
+const description =
+  'MoroAI is free and open-source under Apache-2.0. Optional scoped integration help for wiring MI Guard, eval gates, and SHA-256 SBOMs into TRL, Unsloth, or Axolotl.';
 
 const faqs = [
   {
@@ -16,11 +17,11 @@ const faqs = [
   },
   {
     q: 'What hardware do I need to run MoroAI?',
-    a: 'MoroAI is optimized for single consumer GPUs. You can train 1.5B parameter models on an 8GB VRAM GPU (e.g. RTX 3060, 4060, or Apple Silicon M-series) in under 30 minutes. Larger 7B–14B models run smoothly on 16GB–24GB VRAM cards.',
+    a: 'MoroAI runs locally on CPU for data hygiene (MI Guard), eval rule checks, and SHA-256 SBOM generation. If you also run training, memory depends on your chosen trainer (TRL, Unsloth, Axolotl, etc.), base model, quantization, and sequence length.',
   },
   {
-    q: 'What does Enterprise Support include?',
-    a: 'Enterprise Support is designed for regulated organizations (financial institutions, defense contractors, healthcare) that need custom data compiler connectors, air-gapped on-premise deployments, SLA-backed response times, and multi-node cluster optimization.',
+    q: 'What does Audit & Integration Support include?',
+    a: 'Direct engineering help from the maintainer (@aljagne) for integrating MI Guard, deterministic eval gates, or SHA-256 SBOM manifests into an existing local fine-tuning pipeline. This is a solo-maintained v0.1.0 project, not a large enterprise sales org.',
   },
 ];
 ---
@@ -37,9 +38,9 @@ const faqs = [
         <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight mb-6">
           Free Forever for Developers.{' '}
           <span class="bg-gradient-to-r from-moro-400 via-sky-300 to-purple-400 bg-clip-text text-transparent">
-            Enterprise Support
+            Scoped Support
           </span>{' '}
-          When Needed.
+          If Needed.
         </h1>
         <p class="text-lg text-gray-300">
           No cloud tokens. No per-seat billing. Total ownership of your models, data, and infrastructure.
@@ -84,11 +85,7 @@ const faqs = [
               </li>
               <li class="flex items-center gap-3">
                 <Check class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Mission Control real-time web UI</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <Check class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>1-click GGUF export & Ollama deployment</span>
+                <span>Optional v0.1.0 utilities (GGUF export, local web UI — scope-frozen)</span>
               </li>
               <li class="flex items-center gap-3">
                 <Check class="w-4 h-4 text-emerald-400 shrink-0" />
@@ -106,51 +103,47 @@ const faqs = [
           </a>
         </div>
 
-        {/* Tier 2: Enterprise Support */}
+        {/* Tier 2: Audit & Integration Support */}
         <div class="rounded-3xl border-2 border-moro-500/50 bg-dark-900/90 p-8 sm:p-10 flex flex-col justify-between shadow-2xl shadow-moro-500/10 relative backdrop-blur-xl">
           <div class="absolute -top-3.5 right-8 bg-gradient-to-r from-moro-500 to-sky-400 text-white text-[11px] font-bold uppercase tracking-widest px-3 py-1 rounded-full shadow-md">
-            Sovereign AI
+            Direct Maintainer
           </div>
 
           <div>
             <div class="flex items-center justify-between mb-4">
               <span class="text-xs font-mono uppercase tracking-wider text-moro-300 font-bold bg-moro-500/20 px-3 py-1 rounded-full border border-moro-500/30">
-                Enterprise & Sovereign
+                Audit &amp; Integration
               </span>
-              <span class="text-xs text-moro-400 font-mono">Custom SLA</span>
+              <span class="text-xs text-moro-400 font-mono">Scoped</span>
             </div>
             <div class="flex items-baseline gap-2 mb-4">
               <span class="text-5xl font-black text-white">Custom</span>
-              <span class="text-gray-400 font-medium">/ deployment</span>
+              <span class="text-gray-400 font-medium">/ engagement</span>
             </div>
             <p class="text-sm text-gray-300 mb-8 leading-relaxed">
-              For security, compliance, and engineering organizations requiring air-gapped deployments and custom hardware acceleration.
+              Need help wiring MI Guard, deterministic eval gates, or SHA-256 SBOM provenance into an existing TRL, Unsloth, or Axolotl workflow? Reach out directly.
             </p>
 
             <ul class="space-y-3.5 text-sm text-gray-200 mb-10">
               <li class="flex items-center gap-3">
                 <Check class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span><strong>Everything in Community Edition</strong></span>
+                <span><strong>Everything in Apache-2.0 Open Source</strong></span>
               </li>
               <li class="flex items-center gap-3">
                 <Check class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Air-gapped on-premise installation support</span>
+                <span>Integration with existing TRL / Unsloth / Axolotl pipelines</span>
               </li>
               <li class="flex items-center gap-3">
                 <Check class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Custom enterprise data connectors (SAP, Epic, DB2)</span>
+                <span>Custom deterministic eval rule &amp; drift setup</span>
               </li>
               <li class="flex items-center gap-3">
                 <Check class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Multi-GPU & Slurm / Kubernetes cluster scaling</span>
+                <span>SHA-256 SBOM manifest schema adaptation</span>
               </li>
               <li class="flex items-center gap-3">
                 <Check class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Dedicated ML engineering advisory & SLA</span>
-              </li>
-              <li class="flex items-center gap-3">
-                <Check class="w-4 h-4 text-emerald-400 shrink-0" />
-                <span>Regulatory audit & SBOM certification assistance</span>
+                <span>Independent benchmark scoping on your domain data</span>
               </li>
             </ul>
           </div>
@@ -159,7 +152,7 @@ const faqs = [
             href="mailto:enterprise@moroai.cc"
             class="w-full py-4 rounded-xl bg-gradient-to-r from-moro-500 to-sky-600 hover:from-moro-400 hover:to-sky-500 text-white font-semibold text-center shadow-lg shadow-moro-500/25 transition-all flex items-center justify-center gap-2"
           >
-            <span>Contact Enterprise Team</span>
+            <span>Email @aljagne</span>
             <ArrowRight class="w-4 h-4" />
           </a>
         </div>

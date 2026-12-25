@@ -7,46 +7,42 @@ export function getStaticPaths() {
   const articles = [
     {
       slug: 'introducing-moroai',
-      title: 'Introducing MoroAI: The Local-First Model Adaptation Foundry',
-      description: 'Why we built a sovereign, self-healing platform to adapt open language models on consumer hardware without cloud APIs.',
+      title: 'Refocusing MoroAI: Data Hygiene & Audit Provenance for Your Existing Stack',
+      description: 'Why MoroAI is a thin reliability, MI Guard data curation, eval gate, and SHA-256 SBOM layer on top of TRL, Unsloth, and Axolotl — not a replacement for them.',
       date: 'Sep 28, 2026',
       isoDate: '2026-09-28T09:00:00Z',
-      readTime: '6 min read',
+      readTime: '5 min read',
       category: 'Announcement',
       author: 'aljagne',
       content: `
-### The State of Local AI Fine-Tuning
+### Why Not Another Training Wrapper?
 
-Building fine-tuned, specialized language models today is trapped between two flawed extremes:
+Open-source fine-tuning already has strong engines: **TRL**, **Unsloth**, **Axolotl**, and **LLaMA-Factory**. Engineers do not need another monolithic training script competing with them.
 
-1. **Cloud API Fine-Tuning:** Handing over confidential enterprise intellectual property, patient records, or internal source code to third-party cloud endpoints. Organizations lose control over data sovereignty and face unpredictable token billing.
-2. **Fragile Open-Source Scripts:** Running brittle bash wrappers over backpropagation engines that crash halfway through 8-hour runs due to CUDA OOM spikes, with zero data quality curation or release governance.
+What is still frequently bolted on by hand are two adjacent problems:
 
-**MoroAI** was created to establish a third way: a complete, reliable, self-healing **Local Model Adaptation Foundry**.
+1. **Edge-Case-Safe Data Hygiene (MI Guard):** Avoiding silent pruning of rare domain rules during deduplication.
+2. **Eval Gates + Cryptographic SBOM Provenance:** Running deterministic assertions and drift checks, then writing a SHA-256 manifest linking dataset → recipe → adapter weights for audit verification.
 
-### The 6 Foundational Pillars
+### What MoroAI Focuses On
 
-MoroAI is not another LoRA wrapper. It is an end-to-end engine architected around six interconnected guarantees:
+Instead of replacing your trainer, \`pip install moroai\` wraps it with two core wedges and two supporting checks:
 
-- **Epistemic Data Curation:** Information-theoretic filtering with Mutual Information (MI) Guard that prunes redundancy while mathematically protecting rare domain corner cases.
-- **Hardware-Aware Recipe Prediction:** Pre-flight VRAM memory calculation down to the megabyte, choosing safe batch sizes and LoRA ranks before starting training.
-- **Self-Healing Training:** An autonomous 5-stage healer that catches memory spikes and loss explosions, cleans caches, and resumes without losing progress.
-- **Multi-Layered Eval Harness:** Deterministic validation rules, semantic accuracy judges, and Wasserstein drift bounds.
-- **Release Governance (SBOM):** Cryptographic SHA-256 signatures tying the compiled data, recipe, and weights together for compliance.
-- **DPO Feedback Flywheel:** Continuous improvement from local user interactions and manual revisions.
+- **MI Guard Data Hygiene:** Scores candidate duplicates with PPMI/entropy so rare domain outliers are flagged for inspection instead of dropped silently.
+- **Eval Gates + SHA-256 SBOM:** Deterministic regex/JSON assertions, Wasserstein drift checks, and a signed manifest linking data, recipe, and output weights.
+- **Pre-Flight VRAM Check (supporting):** Analytical estimate before you launch a job (still verify peak memory on your actual GPU).
+- **Optional OOM Recovery Wrapper (supporting):** Fallback runner if you choose Moro's built-in QLoRA loop over TRL, Unsloth, or Axolotl.
 
-### Getting Started
+### Scope Freeze at v0.1.0
 
-Install the package from PyPI and run the quickstart:
+Optional utilities shipped in v0.1.0 (Ollama/GGUF export, DPO mining, local web UI) remain available in maintenance mode. No new subsystems will be added until external benchmark runs or real audit workflows justify expanding scope.
 
 \`\`\`bash
 pip install moroai
-moro init my-foundry
-moro data build --source ./raw_data.jsonl
-moro train
+moro data build --source ./compliance.jsonl --mi-guard
+moro eval gate --adapter ./out/adapter --suite ./eval_rules.yaml
+moro release sbom --weights ./out/adapter
 \`\`\`
-
-The future of intelligence is local, sovereign, and reliable. Welcome to MoroAI.
       `,
     },
     {
@@ -71,20 +67,23 @@ When standard deduplication runs, the density of generic samples overwhelms the 
 
 MoroAI solves this through **Epistemic Mutual Information (MI) Guarding**.
 
-For every candidate sample $x_i$, we compute its conditional information gain relative to the core semantic distribution $P(X)$:
+For every candidate sample \`x_i\`, the conceptual score measures conditional information gain relative to the background corpus distribution \`P(X)\`:
 
-$$I(x_i; X) = H(X) - H(X | x_i)$$
+\`\`\`text
+I(x_i; X) = H(X) - H(X | x_i)
+\`\`\`
 
-Where $H(X)$ represents the Shannon entropy of the token transition matrix. If $I(x_i; X)$ exceeds the configured safeguard threshold $\\tau_{\\text{guard}}$, the sample is classified as an **Epistemic Boundary Landmark**.
+Note: for a concrete, reproducible proxy you can run today without external models, \`/downloads/benchmark_mi_guard.py\` uses **smoothed mean top-3 adjacent bigram PPMI** over the corpus.
 
-### The Result: 0 Rare Facts Lost
+### Testing It Honestly (Including Where It Fails)
 
-In our benchmark on 40,000 corporate operational logs:
+We previously published placeholder claims before committing raw reproducible logs. Those numbers have been removed. To evaluate the hypothesis honestly, use the standalone script on the public **LexGLUE / LEDGAR** compliance clause dataset:
 
-- Standard MinHash pruned **41% of rare compliance exceptions**.
-- MoroAI with MI Guard pruned 2,890 redundant greetings and boilerplate queries while preserving **100% of the tagged compliance boundary cases**.
+- Download: \`/downloads/benchmark_mi_guard.py\`
+- Protocol & status: \`/benchmarks/\` (single named GPU run currently pending)
+- Built-in failure audit: explicitly reports \`false_positives_kept\` (jargon-stuffed spam rescued by PPMI) and \`false_negatives_dropped\` (boilerplate differing only by numeric thresholds or dates).
 
-You no longer have to choose between clean datasets and comprehensive domain coverage.
+No claim of rare-fact retention should be trusted without inspecting the raw \`summary.json\`, \`sbom.json\`, and failure cases from a named run.
       `,
     },
     {
@@ -117,9 +116,9 @@ MoroAI intercepts PyTorch and CUDA runtime signals before the process terminates
 4. **Sequence Token Clamping:** Truncates anomalous outlier sequences to the maximum safe sequence limit for that specific batch.
 5. **Loss Spike Rollback:** If a numerical anomaly causes training loss to diverge >3x the moving average, MoroAI automatically discards the corrupted step and rolls back to the last clean checkpoint.
 
-### Proven Zero-Intervention Reliability
+### Scope & Caveats
 
-In our 414-test verification suite, the self-healing engine survived artificial memory pressure spikes, device starvation, and synthetic loss explosions without requiring human intervention.
+This wrapper is an **optional fallback** for users who run Moro's built-in QLoRA loop rather than TRL, Unsloth, or Axolotl. Escalation steps trade runtime speed or exact batching behavior for survival on unexpected sequence spikes — it is not a guarantee against every hardware or driver fault, and you should still validate peak VRAM on your target GPU.
       `,
     },
     {
@@ -172,6 +171,43 @@ Once enough high-confidence pairs accumulate, MoroAI runs an offline Direct Pref
 const { article } = Astro.props;
 const ogImagePath = `/og/blog__${article.slug}.png`;
 const articleUrl = `https://moroai.cc/blog/${article.slug}/`;
+
+function renderMarkdown(md: string): string {
+  const blocks = md.trim().split(/\n{2,}/);
+  const inline = (s: string) =>
+    s
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/`([^`]+)`/g, '<code class="px-1.5 py-0.5 rounded bg-dark-900 border border-dark-800 text-sky-300 font-mono text-[0.85em]">$1</code>')
+      .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>');
+
+  return blocks
+    .map((block) => {
+      const trimmed = block.trim();
+      const fence = trimmed.match(/^```(\w+)?\n([\s\S]*?)```$/);
+      if (fence) {
+        const lang = fence[1] || 'text';
+        const code = fence[2].replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        const color = lang === 'bash' ? 'text-sky-300' : lang === 'json' ? 'text-yellow-300' : 'text-gray-200';
+        return `<pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 ${color} font-mono text-xs overflow-x-auto my-5"><code>${code}</code></pre>`;
+      }
+      if (trimmed.startsWith('### ')) {
+        return `<h3 class="text-xl sm:text-2xl font-bold text-white mt-8 mb-3">${inline(trimmed.slice(4))}</h3>`;
+      }
+      const lines = trimmed.split('\n');
+      if (lines.every((l) => /^- /.test(l.trim()))) {
+        return `<ul class="list-disc pl-6 space-y-2 my-4">${lines.map((l) => `<li>${inline(l.trim().slice(2))}</li>`).join('')}</ul>`;
+      }
+      if (lines.every((l) => /^\d+\. /.test(l.trim()))) {
+        return `<ol class="list-decimal pl-6 space-y-2 my-4">${lines.map((l) => `<li>${inline(l.trim().replace(/^\d+\.\s+/, ''))}</li>`).join('')}</ol>`;
+      }
+      return `<p class="mb-4">${inline(trimmed.replace(/\n/g, ' '))}</p>`;
+    })
+    .join('\n');
+}
+const renderedHtml = renderMarkdown(article.content);
 ---
 
 <BaseLayout
@@ -248,7 +284,7 @@ const articleUrl = `https://moroai.cc/blog/${article.slug}/`;
         data-pagefind-filter="section:blog"
         data-pagefind-meta="type:article"
       >
-        <div set:html={article.content.replace(/### (.*?)\n/g, '<h3 class="text-xl sm:text-2xl font-bold text-white mt-8 mb-3">$1</h3>').replace(/\*\*(.*?)\*\*/g, '<strong class="text-white">$1</strong>').replace(/\n\n/g, '<p class="mb-4">').replace(/```bash\n([\s\S]*?)```/g, '<pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 text-sky-300 font-mono text-xs overflow-x-auto my-4">$1</pre>').replace(/```text\n([\s\S]*?)```/g, '<pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 text-red-400 font-mono text-xs overflow-x-auto my-4">$1</pre>').replace(/```json\n([\s\S]*?)```/g, '<pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 text-yellow-300 font-mono text-xs overflow-x-auto my-4">$1</pre>')} />
+        <div set:html={renderedHtml} />
       </article>
 
       {/* Social Share Bar Bottom */}
@@ -268,7 +304,7 @@ const articleUrl = `https://moroai.cc/blog/${article.slug}/`;
           <span class="text-xs font-semibold uppercase tracking-wider text-moro-400 font-mono">Written by</span>
           <h4 class="text-xl font-bold text-white mt-0.5">aljagne</h4>
           <p class="text-sm text-gray-400 mt-2 leading-relaxed">
-            Creator &amp; Lead Architect of MoroAI. Obsessed with local-first AI, deterministic memory models, and liberating engineering teams from closed cloud APIs.
+            Creator &amp; maintainer of MoroAI (v0.1.0, Apache-2.0). Focused on reproducible data-hygiene benchmarks and verifiable provenance for local fine-tuning workflows.
           </p>
           <div class="mt-4 flex items-center justify-center sm:justify-start gap-3">
             <a href="https://github.com/aljagne" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1 rounded-lg bg-dark-800 border border-dark-700 text-gray-300 hover:text-white transition-colors">GitHub ↗</a>

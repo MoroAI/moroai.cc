@@ -20,7 +20,7 @@ const description = 'Build and deploy a private code generation and repository a
 
   <h2>Training Data Best Practices</h2>
   <ol>
-    <li><strong>Include PEP 484 Type Hints:</strong> Models trained on typed signatures hallucinate significantly fewer type mismatches.</li>
+    <li><strong>Include PEP 484 Type Hints:</strong> Typed signatures give both training targets and deterministic checks clear contracts to validate.</li>
     <li><strong>Provide Complete Error Handling:</strong> Include <code>try / except</code> blocks and defensive edge-case checks in target completions.</li>
     <li><strong>Incorporate Sphinx/Google Docstrings:</strong> Ensures the model outputs comprehensive documentation for all generated functions.</li>
   </ol>

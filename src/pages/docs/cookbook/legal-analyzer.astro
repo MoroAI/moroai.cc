@@ -22,7 +22,7 @@ const description = 'Audit contracts, NDAs, and liability agreements locally wit
   <ul>
     <li>A localized Qwen2.5 or Llama-3.2 model fine-tuned on commercial agreements, NDAs, and Master Services Agreements (MSAs).</li>
     <li>Zero-hallucination extraction: every output value is constrained to be an exact verbatim substring of the input contract text.</li>
-    <li>100% attorney-client privileged local execution: training weights, source contracts, and extracted outputs never touch external cloud APIs.</li>
+    <li>Local execution keeps training weights, source contracts, and outputs off third-party inference APIs (consult counsel for privilege requirements).</li>
   </ul>
 
   <h2>Step 1: Prepare Contract Training Data</h2>
@@ -91,11 +91,11 @@ moro release export --run-id best --version v1.0.0 --quant Q4_K_M
 moro release deploy --target ollama --version v1.0.0 --name legal-reviewer
   </pre>
 
-  <h2>Privilege & Governance Guarantees</h2>
+  <h2>Local-Only Deployment Notes</h2>
   <div class="not-prose my-6 rounded-2xl border border-dark-800 bg-dark-900/60 p-5 space-y-3 text-sm text-gray-300 font-sans">
     <div class="flex items-center gap-2.5">
       <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />
-      <span>100% on-premise execution preserves Attorney-Client Privilege.</span>
+      <span>On-premise execution helps keep source contracts off external APIs (not legal advice regarding privilege).</span>
     </div>
     <div class="flex items-center gap-2.5">
       <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />

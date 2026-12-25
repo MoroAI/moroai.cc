@@ -1,6 +1,6 @@
 // src/components/tools/MiGuardSimulator.tsx
 import { useMemo, useState } from 'react';
-import { ShieldCheck, Scissors, Sparkles, Filter, RefreshCw, AlertCircle } from 'lucide-react';
+import { ShieldCheck, Scissors, Sparkles, RefreshCw } from 'lucide-react';
 
 const DEFAULT_GLOSSARY = [
   'bioequivalence',
@@ -30,17 +30,21 @@ async function gzipRatio(text: string): Promise<number> {
       return Math.min(1, out.byteLength / bytes.length);
     }
   } catch (e) {}
-  // Fallback unique token density proxy
   const uniq = new Set(text.split('')).size / text.length;
   return Math.min(1, Math.max(0.1, 1 - uniq * 0.4));
+}
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
 type Verdict = {
   kind: 'KEPT' | 'PRUNED' | 'SAVED';
   label: string;
   reason: string;
-  entropy: number;
-  ppmi: number;
+  text: string;
+  compressRatio: number;
+  glossaryDensity: number;
 };
 
 export default function MiGuardSimulator() {
@@ -56,6 +60,7 @@ export default function MiGuardSimulator() {
         .split(',')
         .map((t) => t.trim().toLowerCase())
         .filter(Boolean);
+      const termRegexes = terms.map((t) => new RegExp(`\\b${escapeRegExp(t)}\\b`, 'i'));
       const lines = rows
         .split('\n')
         .map((r) => r.trim())
@@ -63,45 +68,49 @@ export default function MiGuardSimulator() {
       const out: Verdict[] = [];
 
       for (const line of lines) {
-        const entropy = await gzipRatio(line); // perplexity proxy
+        const compressRatio = await gzipRatio(line);
         const words = line.toLowerCase().split(/\W+/).filter(Boolean);
-        const hits = words.filter((w) => terms.some((t) => w.includes(t))).length;
-        const ppmi = (hits / Math.max(words.length, 1)) * 10; // domain MI proxy
+        const hits = words.filter((w) => termRegexes.some((re) => re.test(w))).length;
+        const glossaryDensity = (hits / Math.max(words.length, 1)) * 10;
 
-        const highEntropy = entropy > 0.42;
-        const lowEntropy = entropy < 0.18;
+        const highRatio = compressRatio > 0.42;
+        const lowRatio = compressRatio < 0.18;
 
-        if (highEntropy && ppmi >= 0.5) {
+        if (highRatio && glossaryDensity >= 0.5) {
           out.push({
             kind: 'SAVED',
-            label: 'RARE EDGE CASE',
-            entropy,
-            ppmi,
-            reason: `High perplexity (${entropy.toFixed(2)}) BUT domain PPMI ${ppmi.toFixed(2)} ≥ 0.5 → MI Guard override: PROTECTED`,
+            label: 'RARE TERM OVERRIDE',
+            text: line,
+            compressRatio,
+            glossaryDensity,
+            reason: `High gzip ratio (${compressRatio.toFixed(2)}) AND glossary density ${glossaryDensity.toFixed(2)} ≥ 0.5 → proxy override: KEPT`,
           });
-        } else if (highEntropy) {
+        } else if (highRatio) {
           out.push({
             kind: 'PRUNED',
-            label: 'NOISY OUTLIER',
-            entropy,
-            ppmi,
-            reason: `High perplexity (${entropy.toFixed(2)}), zero domain signal → pruned`,
+            label: 'HIGH-RATIO OUTLIER',
+            text: line,
+            compressRatio,
+            glossaryDensity,
+            reason: `High gzip ratio (${compressRatio.toFixed(2)}), no exact glossary match → pruned`,
           });
-        } else if (lowEntropy && ppmi < 0.5) {
+        } else if (lowRatio && glossaryDensity < 0.5) {
           out.push({
             kind: 'PRUNED',
-            label: 'BOILERPLATE',
-            entropy,
-            ppmi,
-            reason: `Low information density (${entropy.toFixed(2)}) → pruned`,
+            label: 'REPETITIVE TEXT',
+            text: line,
+            compressRatio,
+            glossaryDensity,
+            reason: `Low gzip ratio (${compressRatio.toFixed(2)}) → pruned`,
           });
         } else {
           out.push({
             kind: 'KEPT',
-            label: 'HIGH QUALITY',
-            entropy,
-            ppmi,
-            reason: `Balanced density (${entropy.toFixed(2)}) with clean structure → kept`,
+            label: 'KEPT (BASELINE)',
+            text: line,
+            compressRatio,
+            glossaryDensity,
+            reason: `Mid-range gzip ratio (${compressRatio.toFixed(2)}) → kept`,
           });
         }
       }
@@ -112,7 +121,7 @@ export default function MiGuardSimulator() {
   };
 
   const naivePruned = useMemo(
-    () => (results ?? []).filter((r) => r.entropy > 0.42 || r.entropy < 0.18).length,
+    () => (results ?? []).filter((r) => r.compressRatio > 0.42 || r.compressRatio < 0.18).length,
     [results]
   );
   const saved = (results ?? []).filter((r) => r.kind === 'SAVED').length;
@@ -129,21 +138,21 @@ export default function MiGuardSimulator() {
         <div>
           <div className="flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-emerald-400" />
-            <h3 className="text-xl font-bold text-white tracking-tight">Interactive MI Guard Simulator</h3>
+            <h3 className="text-xl font-bold text-white tracking-tight">Interactive MI Guard Proxy Demo</h3>
           </div>
           <p className="text-xs text-gray-400 mt-1">
-            See how Epistemic Mutual Information guarding preserves rare, mission-critical domain facts while eliminating noise and spam.
+            Simplified browser-side illustration using gzip compressibility + whole-word glossary density — not the full Python PPMI implementation.
           </p>
         </div>
         <div className="flex items-center gap-2 text-xs font-mono text-gray-400 bg-dark-950 px-3 py-1.5 rounded-xl border border-dark-800">
           <span className="w-2 h-2 rounded-full bg-moro-400"></span>
-          <span>Zero Lost Knowledge</span>
+          <span>Browser Proxy Demo</span>
         </div>
       </div>
 
       <div className="space-y-4">
         <label className="block text-xs text-gray-400 font-medium">
-          Domain Glossary Keywords (comma-separated)
+          Domain Glossary Keywords (comma-separated, exact word match)
           <input
             value={glossary}
             onChange={(e) => setGlossary(e.target.value)}
@@ -167,27 +176,27 @@ export default function MiGuardSimulator() {
             type="button"
             onClick={run}
             disabled={loading}
+            aria-busy={loading}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-gradient-to-r from-moro-500 to-sky-600 hover:from-moro-400 hover:to-sky-500 text-white text-xs sm:text-sm font-semibold shadow-md shadow-moro-500/20 transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50"
           >
-            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>▶ Run MI Guard Simulation</span>}
+            {loading ? <RefreshCw className="w-4 h-4 animate-spin" /> : <span>▶ Run Browser Proxy Demo</span>}
           </button>
 
           <span className="text-[11px] text-gray-500 font-mono">
-            Evaluating Shannon Entropy H(X) + Conditional Domain PPMI
+            Gzip ratio proxy + whole-word glossary density (see /benchmarks/ for Python script)
           </span>
         </div>
       </div>
 
       {results && (
-        <div className="pt-6 border-t border-dark-800 space-y-5 animate-fade-in">
-          {/* Comparison summary cards */}
+        <div aria-live="polite" className="pt-6 border-t border-dark-800 space-y-5 animate-fade-in">
           <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
             <div className="rounded-2xl border border-red-500/30 bg-red-950/20 p-4 flex items-start gap-3">
               <Scissors className="w-5 h-5 text-red-400 shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold text-red-300 block mb-0.5">Naive Perplexity Filter</span>
+                <span className="font-bold text-red-300 block mb-0.5">Gzip-Ratio-Only Filter</span>
                 <p className="text-gray-300 leading-relaxed text-xs">
-                  Prunes <b className="text-red-400">{naivePruned} rows</b> based solely on perplexity — discarding critical rare compliance facts as outliers.
+                  Prunes <b className="text-red-400">{naivePruned} row{naivePruned === 1 ? '' : 's'}</b> outside the [0.18, 0.42] ratio band.
                 </p>
               </div>
             </div>
@@ -195,43 +204,39 @@ export default function MiGuardSimulator() {
             <div className="rounded-2xl border border-emerald-500/30 bg-emerald-950/20 p-4 flex items-start gap-3">
               <ShieldCheck className="w-5 h-5 text-emerald-400 shrink-0 mt-0.5" />
               <div>
-                <span className="font-bold text-emerald-300 block mb-0.5">MoroAI MI Guard Engine</span>
+                <span className="font-bold text-emerald-300 block mb-0.5">With Glossary Override</span>
                 <p className="text-gray-300 leading-relaxed text-xs">
-                  Rescues <b className="text-emerald-400">{saved} high-value edge case{saved === 1 ? '' : 's'}</b> using mutual information override while still pruning pure junk.
+                  Overrides pruning on <b className="text-emerald-400">{saved} row{saved === 1 ? '' : 's'}</b> matching the glossary list (can also keep jargon-stuffed spam).
                 </p>
               </div>
             </div>
           </div>
 
-          {/* Row-by-row breakdown */}
           <ul className="space-y-3">
-            {results.map((r, i) => {
-              const originalLine = rows.split('\n').filter(Boolean)[i] || '';
-              return (
-                <li
-                  key={i}
-                  className="rounded-2xl border border-dark-800 bg-dark-950/80 p-4 transition-colors hover:border-dark-700"
-                >
-                  <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
-                    <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider ${badge[r.kind]}`}>
-                      {r.label}
-                    </span>
-                    <span className="text-[11px] font-mono text-gray-500">
-                      Entropy: {r.entropy.toFixed(2)} · Domain PPMI: {r.ppmi.toFixed(2)}
-                    </span>
-                  </div>
+            {results.map((r, i) => (
+              <li
+                key={i}
+                className="rounded-2xl border border-dark-800 bg-dark-950/80 p-4 transition-colors hover:border-dark-700"
+              >
+                <div className="flex items-center justify-between flex-wrap gap-2 mb-2">
+                  <span className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold border uppercase tracking-wider ${badge[r.kind]}`}>
+                    {r.label}
+                  </span>
+                  <span className="text-[11px] font-mono text-gray-500">
+                    Gzip Ratio: {r.compressRatio.toFixed(2)} · Glossary Density: {r.glossaryDensity.toFixed(2)}
+                  </span>
+                </div>
 
-                  <p className="text-xs sm:text-sm text-gray-200 font-mono line-clamp-2 bg-dark-900/60 p-2.5 rounded-xl border border-dark-800/80">
-                    {originalLine}
-                  </p>
+                <p className="text-xs sm:text-sm text-gray-200 font-mono line-clamp-2 bg-dark-900/60 p-2.5 rounded-xl border border-dark-800/80">
+                  {r.text}
+                </p>
 
-                  <div className="mt-2 text-xs text-gray-400 flex items-center gap-1.5 font-sans">
-                    <Sparkles className="w-3.5 h-3.5 text-moro-400 shrink-0" />
-                    <span>{r.reason}</span>
-                  </div>
-                </li>
-              );
-            })}
+                <div className="mt-2 text-xs text-gray-400 flex items-center gap-1.5 font-sans">
+                  <Sparkles className="w-3.5 h-3.5 text-moro-400 shrink-0" />
+                  <span>{r.reason}</span>
+                </div>
+              </li>
+            ))}
           </ul>
         </div>
       )}

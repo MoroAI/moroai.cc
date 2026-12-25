@@ -4,7 +4,7 @@ import VramCalculator from '../../../components/tools/VramCalculator';
 import { ArrowRight, Cpu, CheckCircle2, AlertTriangle, Terminal, Sliders } from 'lucide-react';
 
 const title = 'VRAM Recipe Predictor & Hardware Engine — MoroAI Architecture';
-const description = 'Pre-flight VRAM memory simulation, tensor footprint calculation, and zero-OOM hyperparameter generation for local GPUs.';
+const description = 'Analytical pre-flight VRAM memory estimation, tensor footprint formulas, and starting hyperparameter generation for local GPUs.';
 ---
 
 <DocsLayout title={title} description={description} currentSlug="/docs/concepts/recipe-engine/">
@@ -48,14 +48,14 @@ Where:
   </p>
 
   <div class="not-prose my-6 overflow-x-auto">
-    <table class="w-full text-xs text-left border-collapse border border-dark-800">
+    <table aria-label="Starting hardware tier heuristics for single-GPU LoRA configs" class="w-full text-xs text-left border-collapse border border-dark-800">
       <thead>
         <tr class="bg-dark-950 text-gray-300 font-mono">
-          <th class="p-3 border border-dark-800">Hardware Profile</th>
-          <th class="p-3 border border-dark-800">Available Memory</th>
-          <th class="p-3 border border-dark-800">Recommended Model</th>
-          <th class="p-3 border border-dark-800">LoRA Rank (r)</th>
-          <th class="p-3 border border-dark-800">Context Length</th>
+          <th scope="col" class="p-3 border border-dark-800">Hardware Profile</th>
+          <th scope="col" class="p-3 border border-dark-800">Available Memory</th>
+          <th scope="col" class="p-3 border border-dark-800">Recommended Model</th>
+          <th scope="col" class="p-3 border border-dark-800">LoRA Rank (r)</th>
+          <th scope="col" class="p-3 border border-dark-800">Context Length</th>
         </tr>
       </thead>
       <tbody class="text-gray-400 font-mono">
@@ -98,9 +98,9 @@ Where:
     </table>
   </div>
 
-  <h2>Generating a Reproducible Recipe</h2>
+  <h2>Generating a Starting Recipe</h2>
   <p>
-    Run the recipe engine to automatically probe your active GPU driver, detect memory bandwidth, and output a guaranteed zero-OOM <code>moro.yaml</code> configuration:
+    Run the recipe engine to probe your active GPU and output a starting <code>moro.yaml</code> configuration (always verify actual peak VRAM during training on your hardware):
   </p>
 
   <pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 font-mono text-xs text-emerald-300">

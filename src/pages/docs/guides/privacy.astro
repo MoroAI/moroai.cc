@@ -3,7 +3,7 @@ import DocsLayout from '../../../layouts/DocsLayout.astro';
 import { ArrowRight, ShieldCheck, Lock, CheckCircle2 } from 'lucide-react';
 
 const title = 'Air-Gapped & Sovereign Privacy — MoroAI Documentation';
-const description = 'How MoroAI enforces zero external network calls, cryptographic isolation, and local privacy guarantees.';
+const description = 'How MoroAI runs locally without built-in cloud telemetry and produces SHA-256 provenance manifests.';
 ---
 
 <DocsLayout title={title} description={description} currentSlug="/docs/guides/privacy/">
@@ -13,7 +13,7 @@ const description = 'How MoroAI enforces zero external network calls, cryptograp
     </span>
     <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Air-Gapped & Sovereign Privacy</h1>
     <p class="text-gray-400 text-base mt-2">
-      Architectural guarantees ensuring zero telemetry leakage and complete data sovereignty.
+      Local-first design with no built-in cloud telemetry. Verify network isolation separately at the host or container level in regulated environments.
     </p>
   </div>
 
@@ -33,7 +33,7 @@ moro data build --source ./raw.jsonl --pii-scan --redact-pii
 
   <h2>3. Cryptographic Verification</h2>
   <p>
-    All datasets and model checkpoints are hashed with SHA-256 for internal compliance audits under ISO 27001, HIPAA, and GDPR.
+    Datasets and model checkpoints can be hashed with SHA-256 into an unsigned manifest (<code>sbom.json</code>) to support internal audit trails. MoroAI does not certify ISO 27001, HIPAA, or GDPR compliance on its own.
   </p>
 
   <div class="not-prose mt-12 pt-6 border-t border-dark-800 flex items-center justify-between">

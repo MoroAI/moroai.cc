@@ -33,7 +33,7 @@ const SECTIONS = {
   changelog: { badge: 'RELEASE NOTES', accent: '#a855f7', term: '$ pip install -U moroai' },
   about: { badge: 'OUR MISSION', accent: '#ec4899', term: null },
   features: { badge: 'CORE ARCHITECTURE', accent: '#06b6d4', term: '$ moro doctor --vram-check' },
-  pricing: { badge: 'SOVEREIGN FOUNDRY', accent: '#10b981', term: '$ moro license verify' },
+  pricing: { badge: 'APACHE-2.0', accent: '#10b981', term: '$ moro license verify' },
   community: { badge: 'OPEN ECOSYSTEM', accent: '#8b5cf6', term: '$ moro community join' },
   cli: { badge: 'CLI REFERENCE', accent: '#3b82f6', term: '$ moro --help' },
 };
@@ -265,7 +265,7 @@ async function render(node, outPath, width = W, height = H) {
 // ---------------------------------------------------------------- main
 async function main() {
   console.log('⚡ Generating cinematic OpenGraph share cards with Satori & Resvg...');
-  let stars = '4.2k';
+  let stars = null;
   try {
     const r = await fetch('https://api.github.com/repos/moroai/moro', {
       headers: { 'User-Agent': 'moroai-og' },
@@ -281,41 +281,49 @@ async function main() {
     {
       section: 'home',
       path: '/',
-      title: 'Build Private AI. Own Your Models.',
-      description: 'The local-first model adaptation foundry. Data → train → eval → deploy → learn, entirely on your hardware.',
-      metaLine: 'Apache-2.0 · Zero cloud',
+      title: 'Data Hygiene & Audit Provenance for Fine-Tuning',
+      description: 'MI Guard curation, eval gates, and SHA-256 SBOM provenance on top of TRL, Unsloth, and Axolotl.',
+      metaLine: 'Apache-2.0 · v0.1.0',
       aliases: ['og-main.png', 'home.png'],
+    },
+    {
+      section: 'features',
+      path: '/benchmarks/',
+      title: 'Benchmark Protocol: Cosine Dedup vs. MI Guard',
+      description: 'Reproducible script for LexGLUE / LEDGAR with failure cases and SHA-256 manifest. Named-GPU run pending.',
+      metaLine: 'Zero synthetic numbers',
+      aliases: ['benchmarks.png'],
     },
     {
       section: 'about',
       path: '/about/',
-      title: 'Democratizing Private Intelligence',
-      description: 'The people, principles, and governance behind the local-first AI foundry. Created by aljagne in 2026.',
-      metaLine: 'Founded 2026 · Creator @aljagne',
+      title: 'Why We Build Data Hygiene & Audit Provenance',
+      description: 'Apache-2.0 open-source project maintained by @aljagne. Scope-frozen at v0.1.0.',
+      metaLine: 'Maintained by @aljagne',
       aliases: ['about.png'],
     },
     {
       section: 'features',
       path: '/features/',
-      title: 'The Six Foundational Pillars of Local Adaptation',
-      description: 'Epistemic Data Compiler with MI Guard, Hardware-Aware Recipes, 5-Level OOM Recovery, Multi-Layer Eval, SBOM, & DPO Flywheel.',
-      metaLine: 'Architecture Deep Dive',
+      title: 'Core Wedges & Optional v0.1.0 Modules',
+      description: 'MI Guard data hygiene and Eval + SHA-256 SBOM provenance, plus optional supporting utilities.',
+      metaLine: 'Architecture Spec',
       aliases: ['features.png', 'og-features.png'],
     },
     {
       section: 'pricing',
       path: '/pricing/',
-      title: 'Open Source Freedom & Enterprise Support',
-      description: '100% free Apache 2.0 open-source platform. Optional enterprise SLA, compliance auditing, and custom driver engineering.',
+      title: 'Apache-2.0 Open Source & Direct Support',
+      description: 'Free Apache-2.0 software with optional scoped integration help from the maintainer.',
       metaLine: 'Apache-2.0 Open Source',
       aliases: ['pricing.png'],
     },
     {
       section: 'community',
       path: '/community/',
-      title: 'Join the Sovereign AI Movement',
-      description: 'Connect with ML engineers, researchers, and developers in Discord and GitHub building private local AI infrastructure.',
-      metaLine: 'Discord & GitHub Community',
+      title: 'Contribute Benchmarks & Bug Fixes',
+      description: 'Run the LexGLUE / LEDGAR benchmark script on your GPU and post results or failure cases on GitHub Issues.',
+      metaLine: 'GitHub Issues & PRs',
       aliases: ['community.png'],
     },
     {
@@ -347,8 +355,8 @@ async function main() {
     {
       section: 'blog',
       path: '/blog/introducing-moroai/',
-      title: 'Introducing MoroAI: The Local-First Model Adaptation Foundry',
-      description: 'Why we built a sovereign, self-healing platform to adapt open language models on consumer hardware without cloud APIs.',
+      title: 'Refocusing MoroAI: Data Hygiene & Audit Provenance',
+      description: 'Why MoroAI is a thin reliability, MI Guard, eval gate, and SHA-256 SBOM layer on top of TRL, Unsloth, and Axolotl.',
       metaLine: 'Sep 28, 2026 · 6 min read',
       aliases: ['blog__introducing-moroai.png', 'og-introducing-moroai.png'],
     },
@@ -498,7 +506,7 @@ async function main() {
       section: 'cookbook',
       path: '/docs/cookbook/json-extractor/',
       title: 'Deterministic JSON Extraction With Strict Schema Validation',
-      description: 'Fine-tune 1B-3B models to reliably extract structured entities with 100% valid JSON and zero schema hallucinations.',
+      description: 'Example workflow for structured JSON schema validation with deterministic eval gates.',
       metaLine: 'Cookbook · 7 min read',
       aliases: ['docs__cookbook__json-extractor.png'],
     },
@@ -513,8 +521,8 @@ async function main() {
     {
       section: 'cookbook',
       path: '/docs/cookbook/medical-qa/',
-      title: 'Clinical Q&A System with HIPAA-Grade Sovereignty',
-      description: 'Fine-tune clinical assistants on medical notes and literature with strict air-gapped isolation and zero network calls.',
+      title: 'Local Medical Q&A Workflow Example',
+      description: 'Example local-first workflow with MI Guard terminology preservation (not HIPAA certification).',
       metaLine: 'Cookbook · 10 min read',
       aliases: ['docs__cookbook__medical-qa.png'],
     },
@@ -522,7 +530,7 @@ async function main() {
       section: 'cookbook',
       path: '/docs/cookbook/legal-analyzer/',
       title: 'Legal Contract Analyzer with Clause Extraction',
-      description: 'Train language models on contracts and legal briefs while preserving 100% confidentiality and client privilege.',
+      description: 'Example local contract clause extraction workflow with verbatim grounding checks.',
       metaLine: 'Cookbook · 8 min read',
       aliases: ['docs__cookbook__legal-analyzer.png'],
     },
@@ -633,8 +641,8 @@ async function main() {
   console.log('Rendering GitHub social preview (1280x640)...');
   const ghCard = card({
     section: 'home',
-    title: 'MoroAI: The Sovereign AI Adaptation Engine',
-    description: 'Epistemic data curation · self-healing QLoRA training · drift-aware evals · DPO flywheel · one-click Ollama deploy.',
+    title: 'MoroAI: Data Hygiene & Audit Provenance',
+    description: 'MI Guard curation · deterministic eval gates · SHA-256 SBOM manifest on top of TRL, Unsloth & Axolotl.',
     path: '/',
     metaLine: 'github.com/moroai/moro',
     stars,
@@ -720,7 +728,7 @@ async function main() {
         h(
           'span',
           { style: { color: '#94a3b8', fontSize: 20, fontWeight: 500, fontFamily: 'Inter', marginTop: 4 } },
-          'The Sovereign AI Adaptation Foundry • Local-First'
+          'Data Hygiene & Audit Provenance • Local-First'
         )
       )
     ),
@@ -731,7 +739,7 @@ async function main() {
       h(
         'span',
         { style: { color: '#38bdf8', fontSize: 22, fontFamily: 'JetBrains Mono', fontWeight: 700 } },
-        'Zero Cloud APIs • Zero OOM'
+        'MI Guard • Eval Gates • SHA-256 SBOM'
       ),
       h(
         'span',

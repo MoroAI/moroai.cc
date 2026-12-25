@@ -10,9 +10,9 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   expect: {
+    timeout: 15000,
     toHaveScreenshot: {
       maxDiffPixelRatio: 0.05,
-      timeout: 15000,
     },
   },
   updateSnapshots: 'missing',

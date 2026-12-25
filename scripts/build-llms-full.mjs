@@ -14,7 +14,7 @@ function stripAstroLayout(content) {
   text = text.replace(/<SampleData[^>]*\/>/g, '');
   text = text.replace(/<MobileDocsNav[^>]*\/>/g, '');
   // Clean empty lines
-  return text.trim();
+  return text.replace(/<[^>]+>/g, ' ').replace(/[ \t]{2,}/g, ' ').trim();
 }
 
 const walk = (dir, out = []) => {

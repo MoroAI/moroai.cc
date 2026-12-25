@@ -28,13 +28,12 @@ export default function Footer() {
                   Moro<span className="text-moro-400">AI</span>
                 </span>
                 <span className="text-[10px] uppercase font-mono tracking-widest text-gray-400 -mt-1">
-                  Local-First AI Foundry
+                  Data Hygiene &amp; Audit Layer
                 </span>
               </div>
             </a>
             <p className="text-gray-400 text-sm leading-relaxed max-w-sm mb-6">
-              MoroAI transforms private organizational data into reliable, specialized, deployable local language models.
-              Zero cloud lock-in. Complete epistemic control.
+              Reliability, MI Guard data hygiene, deterministic eval gates, and SHA-256 provenance SBOMs on top of TRL, Unsloth, Axolotl, and LLaMA-Factory. Apache-2.0, local-first.
             </p>
             <div className="flex items-center gap-3">
               <a
@@ -113,6 +112,11 @@ export default function Footer() {
             </h3>
             <ul className="space-y-2.5 text-sm">
               <li>
+                <a href="/benchmarks/" className="text-gray-400 hover:text-moro-300 transition-colors">
+                  Benchmarks
+                </a>
+              </li>
+              <li>
                 <a href="/docs/getting-started/introduction/" className="text-gray-400 hover:text-moro-300 transition-colors">
                   Documentation
                 </a>
@@ -187,7 +191,7 @@ export default function Footer() {
             <span>Local-First: Your weights, training data, and metrics never leave your infrastructure.</span>
           </div>
           <div className="flex items-center gap-4">
-            <span>© 2026 MoroAI Foundation · Created by <a href="https://github.com/aljagne" target="_blank" rel="noopener noreferrer" className="hover:text-moro-400 transition-colors">@aljagne</a> · Apache-2.0</span>
+            <span>© 2026 MoroAI · Apache-2.0 · Maintained by <a href="https://github.com/aljagne" target="_blank" rel="noopener noreferrer" className="hover:text-moro-400 transition-colors">@aljagne</a></span>
           </div>
         </div>
       </div>

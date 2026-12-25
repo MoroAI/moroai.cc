@@ -24,19 +24,20 @@ import {
 import VramCalculator from '../components/tools/VramCalculator';
 import MiGuardSimulator from '../components/tools/MiGuardSimulator';
 
-const title = 'MoroAI Architecture & Features — Complete Subsystems Breakdown';
-const description = 'Deep technical breakdown of the 6 core systems behind MoroAI: Epistemic Data Compiler, VRAM Recipe Predictor, OOM Auto-Recovery, Multi-Layered Eval, DPO Flywheel, and Mission Control UI.';
+const title = 'MoroAI Architecture & Features — Core Wedges & Optional Modules';
+const description =
+  'Technical specifications separating MoroAI’s two core wedges (MI Guard data hygiene and Eval + SHA-256 SBOM provenance) from supporting checks and scope-frozen v0.1.0 utilities.';
 
 const subsystems = [
-  { id: 'data-compiler', name: 'Data Compiler & MI Guard', tag: '01' },
-  { id: 'recipe-engine', name: 'VRAM Recipe Predictor', tag: '02' },
-  { id: 'training-engine', name: 'OOM Auto-Recovery', tag: '03' },
-  { id: 'eval-harness', name: 'Multi-Layered Eval', tag: '04' },
-  { id: 'flywheel', name: 'DPO Feedback Flywheel', tag: '05' },
-  { id: 'dashboard', name: 'Mission Control UI', tag: '06' },
-  { id: 'governance', name: 'Cryptographic SBOM', tag: '07' },
-  { id: 'deployment', name: 'Local Deployment', tag: '08' },
-  { id: 'privacy', name: 'Sovereign Privacy', tag: '09' },
+  { id: 'data-compiler', name: 'MI Guard (Core)', tag: '01' },
+  { id: 'eval-harness', name: 'Eval Gates (Core)', tag: '04' },
+  { id: 'governance', name: 'SBOM (Core)', tag: '07' },
+  { id: 'recipe-engine', name: 'VRAM Check', tag: '02' },
+  { id: 'training-engine', name: 'OOM Wrapper', tag: '03' },
+  { id: 'flywheel', name: 'DPO (Optional)', tag: '05' },
+  { id: 'dashboard', name: 'UI (Optional)', tag: '06' },
+  { id: 'deployment', name: 'Export (Optional)', tag: '08' },
+  { id: 'privacy', name: 'Local-First', tag: '09' },
 ];
 ---
 
@@ -52,7 +53,7 @@ const subsystems = [
         Under the Hood of <span class="bg-gradient-to-r from-moro-400 via-sky-300 to-purple-400 bg-clip-text text-transparent">MoroAI</span>
       </h1>
       <p class="text-lg sm:text-xl text-gray-300 max-w-3xl mx-auto leading-relaxed">
-        A deep, uncompromising engineering breakdown of how MoroAI transforms uncurated enterprise data into production-ready, private local language models without cloud dependencies or out-of-memory crashes.
+        Technical specs organized honestly: <strong class="text-cyan-300">Core Wedges</strong> (01, 04, 07), <strong class="text-sky-300">Supporting Reliability Checks</strong> (02, 03), and <strong class="text-gray-300">Optional v0.1.0 Utilities (Scope-Frozen)</strong> (05, 06, 08, 09). All CLI blocks below show illustrative output formats, not measured benchmark results.
       </p>
 
       {/* Quick-Jump Navigation Bar */}
@@ -81,7 +82,7 @@ const subsystems = [
               <Database class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider font-bold">Subsystem 01</span>
+              <span class="text-xs font-mono text-cyan-400 uppercase tracking-wider font-bold">Core Wedge · Subsystem 01</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Data Compiler & MI Guard</h2>
             </div>
           </div>
@@ -92,7 +93,7 @@ const subsystems = [
                 Standard LLM fine-tuning datasets are plagued by two structural flaws: <strong class="text-white">semantic redundancy</strong> that dilutes fine-tuning gradients, and the <strong class="text-white">unintended erasure of critical domain facts</strong>. When traditional deduplication algorithms (e.g., naive MinHash or embedding cosine cutoff) run, high-frequency boilerplate survives while rare domain edge cases are pruned as unrepresentative outliers.
               </p>
               <p>
-                MoroAI introduces the <strong class="text-white">Mutual Information (MI) Guard</strong>. It calculates Shannon entropy $H(X)$ and Pointwise Mutual Information (PPMI) across token n-grams and dense embeddings. Samples possessing high information gain relative to the background corpus are mathematically protected from deduplication pruning:
+                MoroAI introduces the <strong class="text-white">Mutual Information (MI) Guard</strong>. It calculates token entropy H(X) and Pointwise Mutual Information (PPMI) across token n-grams so rare domain outliers with high lexical association are flagged for preservation instead of dropped quietly:
               </p>
               
               <div class="bg-dark-950 p-4 rounded-xl border border-dark-800 font-mono text-xs text-cyan-300 space-y-1">
@@ -143,22 +144,22 @@ const subsystems = [
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>CLI Invocation</span>
+                <span>Illustrative Output Format</span>
                 <span class="text-cyan-400">moro data build</span>
               </div>
               <pre class="text-sky-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
 {`$ moro data build \\
-    --source ./customer_ops.jsonl \\
+    --source ./compliance.jsonl \\
     --mi-guard-threshold 0.85 \\
     --dedup-threshold 0.88 \\
     --output ./data/compiled/
 
-[INFO] Total raw inputs: 10,480
-[MI-GUARD] Protected 312 critical domain landmarks
-[DEDUP] Pruned 2,890 redundant instances
-[DONE] Final curated: 7,590 samples
-[ENTROPY] +28.4% mean token information gain
-[HASH] sha256: 8f3b20e5c941a877028b`}
+[example] scanned input rows
+[example] wrote ./data/compiled/curated.jsonl
+[example] wrote ./data/compiled/mi_guard_audit.jsonl
+[example] wrote ./data/compiled/dataset.sha256
+
+# See /benchmarks/ for reproducible LexGLUE / LEDGAR runs`}
               </pre>
             </div>
           </div>
@@ -178,7 +179,7 @@ const subsystems = [
               <Cpu class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider font-bold">Subsystem 02</span>
+              <span class="text-xs font-mono text-emerald-400 uppercase tracking-wider font-bold">Supporting Layer · Subsystem 02</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">VRAM Recipe Predictor & Hardware Engine</h2>
             </div>
           </div>
@@ -186,7 +187,7 @@ const subsystems = [
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-7 space-y-4 text-gray-300 text-sm sm:text-base leading-relaxed">
               <p>
-                In standard ML workflows, selecting training hyperparameters (micro-batch size, sequence context length, LoRA rank $r$, and gradient accumulation steps) is guesswork. An engineer waits 45 minutes only for the process to terminate with a fatal <code class="text-emerald-300">CUDA out of memory</code> error.
+                In standard ML workflows, selecting training hyperparameters (micro-batch size, sequence context length, LoRA rank r, and gradient accumulation steps) is often trial and error. Unexpected memory spikes terminate jobs with <code class="text-emerald-300">CUDA out of memory</code>.
               </p>
               <p>
                 MoroAI introduces the <strong class="text-white">Pre-Flight VRAM Auditing Engine</strong>. Prior to launching backpropagation, it profiles the exact GPU architecture (VRAM capacity, memory bandwidth, tensor core generation) and calculates exact peak memory footprint:
@@ -238,22 +239,15 @@ const subsystems = [
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>VRAM Simulator</span>
+                <span>Illustrative Output Format</span>
                 <span class="text-emerald-400">moro recipe generate</span>
               </div>
               <pre class="text-emerald-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
 {`$ moro recipe generate --model Qwen2.5-1.5B
 
-Device: NVIDIA GeForce RTX 4070 (12,288 MB)
-Model Weights (4-bit NF4):    ~1,240 MB
-Optimizer States (AdamW 8b):   ~450 MB
-Activation Peak (Seq 2048):    ~5,120 MB
-CUDA Context & Buffers:        ~1,040 MB
------------------------------------------
-Predicted Peak VRAM:           ~7,850 MB
-Safe Available Headroom:       ~4,438 MB (36%)
-
-Recipe generated: ./moro.yaml (Verified Zero OOM)`}
+[example] Analytical estimate (weights + opt + activations + ctx)
+[example] Writes ./moro.yaml with headroom margin
+[example] Pre-flight check only — verify peak VRAM on your GPU`}
               </pre>
             </div>
           </div>
@@ -273,7 +267,7 @@ Recipe generated: ./moro.yaml (Verified Zero OOM)`}
               <Zap class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-purple-400 uppercase tracking-wider font-bold">Subsystem 03</span>
+              <span class="text-xs font-mono text-purple-400 uppercase tracking-wider font-bold">Supporting Layer · Subsystem 03</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">OOM Auto-Recovery & Self-Healing Training</h2>
             </div>
           </div>
@@ -329,18 +323,14 @@ Recipe generated: ./moro.yaml (Verified Zero OOM)`}
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>Autonomous Recovery</span>
+                <span>Illustrative Recovery Log</span>
                 <span class="text-purple-400">moro train --auto-heal</span>
               </div>
               <pre class="text-purple-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
-{`Step 420/1200 | Loss: 1.12 | VRAM: 7.9GB
-[WARN] CUDA OOM at step 421 (token length 3,840)
-[HEAL] Level 1: Flushed CUDA memory pool
-[HEAL] Level 2: Micro-batch 2 -> 1, Accum 8 -> 16
-[RESUME] Checkpoint 400 reloaded
-Step 421/1200 | Loss: 1.11 | VRAM: 6.1GB (STABLE)
-Step 422/1200 | Loss: 1.09 | VRAM: 6.2GB
-[SUCCESS] Full training finished with 0 data loss`}
+{`[example] CUDA OOM intercepted at outlier batch
+[example] Level 1: torch.cuda.empty_cache() + gc
+[example] Level 2: halve micro-batch, double grad accum
+[example] Resume from last saved checkpoint`}
               </pre>
             </div>
           </div>
@@ -355,7 +345,7 @@ Step 422/1200 | Loss: 1.09 | VRAM: 6.2GB
               <Shield class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-red-400 uppercase tracking-wider font-bold">Subsystem 04</span>
+              <span class="text-xs font-mono text-red-400 uppercase tracking-wider font-bold">Core Wedge · Subsystem 04</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Multi-Layered Evaluation Harness</h2>
             </div>
           </div>
@@ -407,19 +397,18 @@ Step 422/1200 | Loss: 1.09 | VRAM: 6.2GB
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>Evaluation Gate</span>
+                <span>Illustrative Output Format</span>
                 <span class="text-red-400">moro eval compare</span>
               </div>
               <pre class="text-orange-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
-{`Eval Suite: Enterprise Support v1 (150 tests)
+{`[example] Eval Suite: custom_rules.yaml
 -----------------------------------------------
-1. Deterministic Format Rules:  100.0%  (PASS)
-2. Semantic Domain Accuracy:     94.2%  (PASS)
-3. Wasserstein Drift Score:      0.024  (PASS <0.05)
-4. Adversarial Typo Stress:      91.8%  (PASS >90%)
+1. Deterministic Format Rules:  <pass|fail>
+2. Semantic Accuracy Check:     <score>
+3. Wasserstein Drift Score:     <distance vs threshold>
+4. Adversarial Typo Stress:     <pass|fail>
 -----------------------------------------------
-OVERALL VERDICT: QUALIFIED FOR PRODUCTION
-Release Gate ID: gate_78f1a9e3`}
+Output written: ./eval_report.json`}
               </pre>
             </div>
           </div>
@@ -434,7 +423,7 @@ Release Gate ID: gate_78f1a9e3`}
               <RefreshCcw class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-amber-400 uppercase tracking-wider font-bold">Subsystem 05</span>
+              <span class="text-xs font-mono text-amber-400 uppercase tracking-wider font-bold">Optional Utility (Scope-Frozen) · Subsystem 05</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Closed-Loop DPO Feedback Flywheel</h2>
             </div>
           </div>
@@ -472,7 +461,7 @@ Release Gate ID: gate_78f1a9e3`}
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>DPO Miner</span>
+                <span>Illustrative Output Format</span>
                 <span class="text-amber-400">moro flywheel process</span>
               </div>
               <pre class="text-amber-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
@@ -480,11 +469,9 @@ Release Gate ID: gate_78f1a9e3`}
     --interactions ./logs/chat_ops.jsonl \\
     --min-margin 0.3
 
-[SCAN] Ingested 1,200 production sessions
-[PAIR] Extracted 342 chosen/rejected pairs
-[FILTER] Discarded 48 ambiguous feedback events
-[READY] DPO dataset created: ./dpo_v2.jsonl
-[TRIGGER] Scheduled offline alignment run`}
+[example] scanned local interaction log
+[example] extracted chosen/rejected pairs
+[example] wrote ./dpo_v2.jsonl`}
               </pre>
             </div>
           </div>
@@ -499,7 +486,7 @@ Release Gate ID: gate_78f1a9e3`}
               <LayoutDashboard class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-pink-400 uppercase tracking-wider font-bold">Subsystem 06</span>
+              <span class="text-xs font-mono text-pink-400 uppercase tracking-wider font-bold">Optional Utility (Scope-Frozen) · Subsystem 06</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Mission Control UI & Real-Time Orchestration</h2>
             </div>
           </div>
@@ -551,21 +538,14 @@ Release Gate ID: gate_78f1a9e3`}
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>Start Mission Control</span>
+                <span>Illustrative Startup Format</span>
                 <span class="text-pink-400">moro dashboard</span>
               </div>
               <pre class="text-pink-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
 {`$ moro dashboard --port 3000
 
-╭──────────────────────────────────────────────╮
-│  MoroAI Mission Control Dashboard v0.1.0    │
-│  Serving on: http://localhost:3000           │
-│  Hardware: NVIDIA RTX 4070 (12GB VRAM)       │
-│  Active Runs: 1 (run_01_support_qwen)        │
-│  Telemetry: SSE connected (120 msg/sec)      │
-╰──────────────────────────────────────────────╯
-[HTTP] UI bundle loaded in 14ms
-[WS] Telemetry pipe active on /api/v1/stream`}
+[example] Serving local UI on http://localhost:3000
+[example] Optional utility (scope-frozen at v0.1.0)`}
               </pre>
             </div>
           </div>
@@ -580,7 +560,7 @@ Release Gate ID: gate_78f1a9e3`}
               <FileCheck class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-teal-400 uppercase tracking-wider font-bold">Subsystem 07</span>
+              <span class="text-xs font-mono text-teal-400 uppercase tracking-wider font-bold">Core Wedge · Subsystem 07</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Cryptographic Release Governance (SBOM)</h2>
             </div>
           </div>
@@ -622,20 +602,18 @@ Release Gate ID: gate_78f1a9e3`}
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>Release Manifest</span>
+                <span>Illustrative SBOM Schema</span>
                 <span class="text-teal-400">moro release verify</span>
               </div>
               <pre class="text-teal-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
 {`{
-  "release_id": "rel_2026_09_28_01",
-  "base_model": "Qwen/Qwen2.5-1.5B",
-  "dataset_sha256": "8f3b20...a19c",
-  "recipe_sha256": "44ea10...e7b2",
-  "gate_passed": true,
-  "eval_score": 0.942,
-  "quantization": "Q4_K_M",
-  "provenance_sig": "sig_rsa4096_d892a01",
-  "status": "APPROVED_FOR_DEPLOY"
+  "schema_version": "1.0",
+  "base_model": "<model-id>",
+  "dataset_sha256": "<sha256>",
+  "recipe_sha256": "<sha256>",
+  "adapter_sha256": "<sha256>",
+  "eval_report_sha256": "<sha256>",
+  "gate_passed": true
 }`}
               </pre>
             </div>
@@ -651,7 +629,7 @@ Release Gate ID: gate_78f1a9e3`}
               <Rocket class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider font-bold">Subsystem 08</span>
+              <span class="text-xs font-mono text-indigo-400 uppercase tracking-wider font-bold">Optional Utility (Scope-Frozen) · Subsystem 08</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Local Serving & One-Command Deployment</h2>
             </div>
           </div>
@@ -702,21 +680,14 @@ Release Gate ID: gate_78f1a9e3`}
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>Deploy Command</span>
-                <span class="text-indigo-400">moro deploy</span>
+                <span>Illustrative Deploy Format</span>
+                <span class="text-indigo-400">moro release deploy</span>
               </div>
               <pre class="text-indigo-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
-{`$ moro deploy --target ollama --name support-v1
+{`$ moro release deploy --target ollama --name support-v1
 
-[1/3] Fusing LoRA adapter weights...
-[2/3] Quantizing to GGUF Q4_K_M (1.1GB)...
-[3/3] Registering Modelfile into Ollama...
-
-[SUCCESS] Model registered as: support-v1
-Serve locally with:
-  ollama run support-v1
-Or query via OpenAI-compatible endpoint:
-  http://localhost:11434/v1/chat/completions`}
+[example] Optional local helper (scope-frozen at v0.1.0)
+[example] Wraps adapter export & Ollama Modelfile registration`}
               </pre>
             </div>
           </div>
@@ -731,7 +702,7 @@ Or query via OpenAI-compatible endpoint:
               <Lock class="w-6 h-6" />
             </div>
             <div>
-              <span class="text-xs font-mono text-gray-400 uppercase tracking-wider font-bold">Subsystem 09</span>
+              <span class="text-xs font-mono text-gray-400 uppercase tracking-wider font-bold">Design Principle · Subsystem 09</span>
               <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Sovereign Privacy & Zero-Telemetry Audit</h2>
             </div>
           </div>
@@ -739,7 +710,7 @@ Or query via OpenAI-compatible endpoint:
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-7 space-y-4 text-gray-300 text-sm sm:text-base leading-relaxed">
               <p>
-                In an era where third-party AI APIs routinely log queries for model retraining, MoroAI operates under a strict <strong class="text-white">air-gapped sovereign guarantee</strong>:
+                MoroAI is designed for <strong class="text-white">local-first execution</strong> with no built-in cloud telemetry:
               </p>
               <ul class="space-y-2 text-xs sm:text-sm text-gray-300">
                 <li class="flex items-start gap-2">
@@ -769,20 +740,16 @@ Or query via OpenAI-compatible endpoint:
 
             <div class="lg:col-span-5 bg-dark-950 rounded-2xl border border-dark-800 p-5 font-mono text-xs">
               <div class="text-gray-400 border-b border-dark-800 pb-2 mb-3 flex items-center justify-between">
-                <span>Privacy Audit</span>
+                <span>Illustrative Check Format</span>
                 <span class="text-emerald-400">moro doctor --privacy</span>
               </div>
               <pre class="text-emerald-300 overflow-x-auto whitespace-pre-wrap leading-relaxed">
 {`$ moro doctor --privacy
 
-[AUDIT] Checking outbound network egress...
-  -> Egress sockets: 0
-  -> Cloud telemetry: DISABLED
-  -> Model cache: /Users/mac/.cache/moro
-  -> PII Scanner: ENABLED (Regex + Entity)
-  -> SQLite Database: .moro/moro.db (Encrypted)
-
-[VERDICT] 100% AIR-GAPPED SOVEREIGN ENVIRONMENT`}
+[example] Cloud telemetry: disabled by default
+[example] Model cache: ~/.cache/moro
+[example] Local SQLite DB: .moro/moro.db
+[example] Verify host firewall/egress separately in regulated setups`}
               </pre>
             </div>
           </div>

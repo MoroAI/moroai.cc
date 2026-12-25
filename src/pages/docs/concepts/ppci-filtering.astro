@@ -19,7 +19,7 @@ const description = 'Mathematical formulation of Positive Pointwise Mutual Infor
 
   <h2>What is PPMI?</h2>
   <p>
-    Positive Pointwise Mutual Information (PPMI) measures the statistical association strength between a token $w$ and a target enterprise domain $D$:
+    Positive Pointwise Mutual Information (PPMI) measures the statistical association strength between a token <code>w</code> and a target domain <code>D</code> (note: for a zero-dependency proxy you can run today without a separate general corpus, <code>/downloads/benchmark_mi_guard.py</code> uses smoothed mean top-3 adjacent bigram PPMI within the same corpus):
   </p>
 
   <div class="not-prose my-6 p-5 rounded-2xl bg-dark-950 border border-dark-800 font-mono text-xs">
@@ -43,13 +43,13 @@ Where:
   </p>
 
   <div class="not-prose my-6 overflow-x-auto">
-    <table class="w-full text-xs text-left border-collapse border border-dark-800">
+    <table aria-label="Illustrative PPMI token intuition across domains" class="w-full text-xs text-left border-collapse border border-dark-800">
       <thead>
         <tr class="bg-dark-950 text-gray-300 font-mono">
-          <th class="p-3 border border-dark-800">Token ($w$)</th>
-          <th class="p-3 border border-dark-800">PPMI (Medical Domain)</th>
-          <th class="p-3 border border-dark-800">PPMI (Legal Domain)</th>
-          <th class="p-3 border border-dark-800">Information Interpretation</th>
+          <th scope="col" class="p-3 border border-dark-800">Token (w)</th>
+          <th scope="col" class="p-3 border border-dark-800">Illustrative Medical PPMI</th>
+          <th scope="col" class="p-3 border border-dark-800">Illustrative Legal PPMI</th>
+          <th scope="col" class="p-3 border border-dark-800">Information Interpretation</th>
         </tr>
       </thead>
       <tbody class="text-gray-400 font-mono">

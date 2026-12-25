@@ -97,7 +97,7 @@ export default function Header() {
                   Moro<span className="text-moro-400">AI</span>
                 </span>
                 <span className="text-[9px] sm:text-[10px] uppercase font-mono tracking-widest text-gray-400 -mt-1">
-                  Local-First
+                  Data &amp; Audit Layer
                 </span>
               </div>
             </a>
@@ -123,10 +123,16 @@ export default function Header() {
                 Architecture
               </a>
               <a
+                href="/benchmarks/"
+                className="text-xs xl:text-sm font-medium text-gray-300 hover:text-white px-2.5 xl:px-3 py-1.5 rounded-full hover:bg-dark-800/70 transition-all whitespace-nowrap"
+              >
+                Benchmarks
+              </a>
+              <a
                 href="/#comparison"
                 className="hidden xl:block text-xs xl:text-sm font-medium text-gray-300 hover:text-white px-2.5 xl:px-3 py-1.5 rounded-full hover:bg-dark-800/70 transition-all whitespace-nowrap"
               >
-                Comparison
+                Works With
               </a>
               <a
                 href="/pricing"
@@ -296,7 +302,7 @@ export default function Header() {
                 {/* Platform */}
                 <div>
                   <h4 className="text-[11px] font-mono uppercase tracking-wider text-gray-500 font-bold mb-2">
-                    Foundry Platform
+                    Core Platform
                   </h4>
                   <div className="space-y-1">
                     <a
@@ -308,11 +314,19 @@ export default function Header() {
                       <ChevronRight className="w-4 h-4 text-gray-500" />
                     </a>
                     <a
+                      href="/benchmarks/"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-moro-300 hover:text-white hover:bg-dark-900 transition-colors"
+                    >
+                      <span>Benchmarks</span>
+                      <ChevronRight className="w-4 h-4 text-moro-400" />
+                    </a>
+                    <a
                       href="/#architecture"
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-gray-200 hover:text-white hover:bg-dark-900 transition-colors"
                     >
-                      <span>6-Stage Pipeline</span>
+                      <span>4-Stage Pipeline</span>
                       <ChevronRight className="w-4 h-4 text-gray-500" />
                     </a>
                     <a
@@ -320,7 +334,7 @@ export default function Header() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-gray-200 hover:text-white hover:bg-dark-900 transition-colors"
                     >
-                      <span>Comparison Matrix</span>
+                      <span>Works With TRL / Unsloth</span>
                       <ChevronRight className="w-4 h-4 text-gray-500" />
                     </a>
                     <a
@@ -418,7 +432,7 @@ export default function Header() {
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center justify-between px-3 py-2 rounded-xl text-sm font-medium text-gray-200 hover:text-white hover:bg-dark-900 transition-colors"
                     >
-                      <span>Community & Governance</span>
+                      <span>Community &amp; Scope</span>
                       <ChevronRight className="w-4 h-4 text-gray-500" />
                     </a>
                   </div>

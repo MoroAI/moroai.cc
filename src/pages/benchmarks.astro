@@ -1,0 +1,268 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  FlaskConical,
+  Download,
+  Terminal,
+  AlertTriangle,
+  Cpu,
+  FileCheck,
+  Github,
+  Lock,
+  ArrowRight,
+} from 'lucide-react';
+
+const title = 'Benchmarks — Cosine Dedup vs. MI Guard Protocol | MoroAI';
+const description =
+  'Reproducible benchmark protocol comparing naive cosine deduplication against a bigram PPMI MI Guard proxy on LexGLUE / LEDGAR, with exact commands, failure cases, and unsigned SHA-256 manifest.';
+
+const failureModes = [
+  {
+    title: 'Balanced / Uniform Datasets',
+    detail:
+      'When every class has similar frequency, deduplication rarely destroys tail classes. MI Guard adds PPMI scoring latency without tail-recall upside.',
+  },
+  {
+    title: 'Jargon-Stuffed Noise & Corrupted OCR',
+    detail:
+      'Because the lexical PPMI proxy scores rare co-occurring tokens high, spam or garbled OCR that contains rare regulatory terms can be rescued as a false positive.',
+  },
+  {
+    title: 'Numeric-Only Threshold Differences',
+    detail:
+      'Two boilerplate clauses that differ only by a deadline ("7 calendar days" vs. "90 calendar days") share nearly identical tokens and PPMI. Cosine dedup + lexical MI Guard can still drop the rare variant.',
+  },
+  {
+    title: 'Pure Tone, Style, or Formatting Tasks',
+    detail:
+      'If the goal is conversational voice or output template adherence rather than preserving rare factual edge cases, simpler length/format filters are faster and sufficient.',
+  },
+];
+---
+
+<BaseLayout title={title} description={description}>
+  <div class="pt-32 pb-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      {/* Header */}
+      <div class="text-center max-w-3xl mx-auto mb-14">
+        <div class="inline-flex flex-wrap items-center justify-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono uppercase tracking-wider mb-6">
+          <FlaskConical class="w-3.5 h-3.5" />
+          <span>Benchmark Protocol · Named-GPU Run Pending</span>
+        </div>
+        <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight mb-5">
+          Cosine Dedup vs. MI Guard
+        </h1>
+        <p class="text-base sm:text-lg text-gray-300 leading-relaxed">
+          One reproducible, honest script comparing naive cosine deduplication against a smoothed bigram PPMI rescue proxy on <code class="text-sky-300">coastalcph/lex_glue</code> (LEDGAR split). Exact commands, wall-clock ms, failure cases, and an unsigned SHA-256 manifest.
+        </p>
+      </div>
+
+      {/* Zero Synthetic Numbers + Scope Honesty Callout */}
+      <div class="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 mb-12 flex items-start gap-3">
+        <AlertTriangle class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+        <div class="text-sm text-gray-300 leading-relaxed">
+          <strong class="text-white">No synthetic numbers &amp; explicit script scope:</strong>{' '}
+          <code class="text-amber-300 font-mono text-xs">benchmark_mi_guard.py</code> currently
+          benchmarks <em>CPU deduplication + bigram PPMI latency and rare-class retention only</em>.
+          Passing <code class="text-amber-300 font-mono text-xs">--cuda-probe</code> checks GPU
+          availability (~0.25 MB sanity tensor); it does <strong>not</strong> fine-tune a model or
+          measure training VRAM / Macro-F1. Those rows stay <em>Pending trainer run</em> until a
+          fixed-seed TRL/Unsloth/Axolotl run is attached.
+        </div>
+      </div>
+
+      {/* Download & Quick Run */}
+      <section class="rounded-3xl border border-dark-800 bg-dark-900/60 p-6 sm:p-10 mb-12">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-6">
+          <div class="flex items-center gap-2.5">
+            <Terminal class="w-5 h-5 text-moro-400" />
+            <h2 class="text-2xl font-bold text-white">Exact Reproduction Commands</h2>
+          </div>
+          <a
+            href="/downloads/benchmark_mi_guard.py"
+            download
+            class="px-4 py-2 rounded-xl bg-moro-500 hover:bg-moro-400 text-white text-xs font-semibold inline-flex items-center gap-2 transition-colors"
+          >
+            <Download class="w-4 h-4" />
+            <span>Download benchmark_mi_guard.py</span>
+          </a>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h3 class="text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">
+              1. Offline Smoke Test (Python 3.9+, stdlib only, &lt;1 second)
+            </h3>
+            <pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 font-mono text-xs text-sky-300 overflow-x-auto"><code>{`curl -fsSL https://moroai.cc/downloads/benchmark_mi_guard.py -o benchmark_mi_guard.py
+python3 benchmark_mi_guard.py --smoke --out-dir ./smoke_out`}</code></pre>
+            <p class="text-xs text-gray-400 mt-2">
+              Asserts both failure modes fire on the embedded fixture: at least one jargon-stuffed
+              spam false positive rescued (<code class="text-gray-200">false_positives_kept</code>)
+              and at least one numeric-only deadline diff dropped (
+              <code class="text-gray-200">false_negatives_dropped</code>). Emits{' '}
+              <code class="text-gray-200">summary.json</code> and unsigned{' '}
+              <code class="text-gray-200">sbom.json</code>.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">
+              2. Public Dataset Run (LexGLUE / LEDGAR, seeded shuffle)
+            </h3>
+            <pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 font-mono text-xs text-sky-300 overflow-x-auto"><code>{`pip install datasets
+python3 benchmark_mi_guard.py \\
+  --dataset lex_glue:ledgar \\
+  --split train \\
+  --max-rows 5000 \\
+  --seed 42 \\
+  --dedup-threshold 0.75 \\
+  --out-dir ./ledgar_out`}</code></pre>
+            <p class="text-xs text-gray-400 mt-2">
+              Note: LEDGAR does not ship ground-truth noise labels, so{' '}
+              <code class="text-gray-200">false_positives_kept</code> reports <code class="text-gray-200">null</code>{' '}
+              (N/A) on LEDGAR instead of a misleading zero.
+            </p>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">
+              3. Google Colab Quickstart (with optional CUDA device check)
+            </h3>
+            <pre class="bg-dark-950 p-4 rounded-xl border border-dark-800 font-mono text-xs text-emerald-300 overflow-x-auto"><code>{`!nvidia-smi --query-gpu=name,memory.total --format=csv
+!curl -fsSL https://moroai.cc/downloads/benchmark_mi_guard.py -o benchmark_mi_guard.py
+!pip install -q datasets
+!python3 benchmark_mi_guard.py --dataset lex_glue:ledgar --max-rows 5000 --seed 42 --cuda-probe --out-dir ./ledgar_out
+!cat ./ledgar_out/sbom.json`}</code></pre>
+          </div>
+        </div>
+      </section>
+
+      {/* Results Table Schema (Pending runs) */}
+      <section class="mb-12">
+        <div class="flex items-center gap-2.5 mb-4">
+          <Cpu class="w-5 h-5 text-cyan-400" />
+          <h2 class="text-2xl font-bold text-white">Published Run Table</h2>
+        </div>
+        <p class="text-sm text-gray-400 mb-6">
+          All values remain blank until measured and committed with raw console logs and SHA-256
+          hashes.
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-dark-800 bg-dark-900/60 shadow-xl">
+          <table
+            aria-label="MI Guard vs baseline cosine deduplication benchmark results schema"
+            class="w-full text-left border-collapse text-xs sm:text-sm min-w-[680px]"
+          >
+            <thead>
+              <tr class="bg-dark-900 border-b border-dark-800 text-gray-300">
+                <th scope="col" class="py-3.5 px-4 font-semibold">Metric</th>
+                <th scope="col" class="py-3.5 px-4 font-semibold">Baseline: Cosine Dedup</th>
+                <th scope="col" class="py-3.5 px-4 font-semibold text-cyan-300">Cosine + MI Guard (PPMI proxy)</th>
+                <th scope="col" class="py-3.5 px-4 font-semibold">Measurement Source</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-dark-800/80 text-gray-300">
+              <tr>
+                <th scope="row" class="py-3 px-4 font-medium text-white">CPU Dedup Wall-Clock (ms)</th>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending LEDGAR run</td>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending LEDGAR run</td>
+                <td class="py-3 px-4 font-mono text-xs text-gray-400">summary.json wall_clock_ms</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3 px-4 font-medium text-white">Tail-Class Retention</th>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending LEDGAR run</td>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending LEDGAR run</td>
+                <td class="py-3 px-4 font-mono text-xs text-gray-400">summary.json rare_recall</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3 px-4 font-medium text-white">Provenance Manifest</th>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending LEDGAR run</td>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending LEDGAR run</td>
+                <td class="py-3 px-4 font-mono text-xs text-gray-400">sbom.json (unsigned SHA-256)</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3 px-4 font-medium text-white">Training Peak VRAM (MB)</th>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending trainer run</td>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending trainer run</td>
+                <td class="py-3 px-4 font-mono text-xs text-gray-400">External TRL/Unsloth/Axolotl run</td>
+              </tr>
+              <tr>
+                <th scope="row" class="py-3 px-4 font-medium text-white">Downstream Macro-F1 / Tail-F1</th>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending trainer run</td>
+                <td class="py-3 px-4 font-mono text-gray-500">Pending trainer run</td>
+                <td class="py-3 px-4 font-mono text-xs text-gray-400">External fixed-seed fine-tune</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      {/* Failure Modes */}
+      <section class="mb-12">
+        <div class="flex items-center gap-2.5 mb-4">
+          <AlertTriangle class="w-5 h-5 text-red-400" />
+          <h2 class="text-2xl font-bold text-white">Where MI Guard Does Not Help</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {failureModes.map((fm) => (
+            <div class="rounded-2xl border border-red-500/20 bg-dark-900/60 p-6">
+              <h3 class="text-base font-bold text-white mb-2">{fm.title}</h3>
+              <p class="text-sm text-gray-300 leading-relaxed">{fm.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* Provenance & Scope Gate */}
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="rounded-2xl border border-dark-800 bg-dark-900/60 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-400 mb-3">
+              <FileCheck class="w-4 h-4" />
+              <span>Verify Independently</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">Post Your Own Run (or Break It)</h3>
+            <p class="text-sm text-gray-300 leading-relaxed mb-4">
+              Ran <code class="text-sky-300">benchmark_mi_guard.py</code> on LEDGAR or your own
+              corpus? Found a case where MI Guard hurts downstream F1? Open an issue with your{' '}
+              <code class="text-gray-200">summary.json</code> and{' '}
+              <code class="text-gray-200">sbom.json</code>.
+            </p>
+          </div>
+          <a
+            href="https://github.com/moroai/moro/issues"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-moro-400 hover:text-moro-300"
+          >
+            <Github class="w-4 h-4" />
+            <span>Open a Benchmark Issue</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+
+        <div class="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-amber-300 mb-3">
+              <Lock class="w-4 h-4" />
+              <span>v0.1.0 Scope Gate</span>
+            </div>
+            <h3 class="text-lg font-bold text-white mb-2">No New Subsystems Without Evidence</h3>
+            <p class="text-sm text-gray-300 leading-relaxed mb-4">
+              MoroAI is feature-frozen on new subsystems at v0.1.0 until external engineers validate
+              the benchmark results or adopt the eval + SBOM provenance layer in real audit
+              workflows.
+            </p>
+          </div>
+          <a
+            href="/changelog/"
+            class="inline-flex items-center gap-2 text-sm font-semibold text-amber-300 hover:text-amber-200"
+          >
+            <span>Read v0.1.0 Changelog</span>
+            <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

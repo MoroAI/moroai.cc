@@ -13,15 +13,33 @@
 :root[data-theme='light'] .bg-dark-800\/50 { background-color: rgb(241 245 249 / .5) !important; }
 :root[data-theme='light'] .bg-dark-800\/60 { background-color: rgb(241 245 249 / .6) !important; }
 :root[data-theme='light'] .bg-dark-800\/80 { background-color: rgb(241 245 249 / .8) !important; }
+:root[data-theme='light'] .bg-dark-900\/40 { background-color: rgb(255 255 255 / .75) !important; }
 :root[data-theme='light'] .bg-dark-900\/50 { background-color: #ffffff !important; }
-:root[data-theme='light'] .bg-dark-900\/60 { background-color: rgb(255 255 255 / .8) !important; }
+:root[data-theme='light'] .bg-dark-900\/60 { background-color: rgb(255 255 255 / .85) !important; }
 :root[data-theme='light'] .bg-dark-900\/70 { background-color: #ffffff !important; }
 :root[data-theme='light'] .bg-dark-900\/80 { background-color: #ffffff !important; }
 :root[data-theme='light'] .bg-dark-900\/90 { background-color: #ffffff !important; }
+:root[data-theme='light'] .bg-dark-900\/95 { background-color: #ffffff !important; }
 :root[data-theme='light'] .bg-dark-950\/40 { background-color: rgb(248 250 252 / .6) !important; }
-:root[data-theme='light'] .bg-dark-950\/60 { background-color: rgb(248 250 252 / .8) !important; }
-:root[data-theme='light'] .bg-dark-950\/85 { background-color: rgb(248 250 252 / .9) !important; }
+:root[data-theme='light'] .bg-dark-950\/50 { background-color: rgb(248 250 252 / .78) !important; }
+:root[data-theme='light'] .bg-dark-950\/60 { background-color: rgb(248 250 252 / .85) !important; }
+:root[data-theme='light'] .bg-dark-950\/70 { background-color: rgb(248 250 252 / .9) !important; }
+:root[data-theme='light'] .bg-dark-950\/75 { background-color: rgb(248 250 252 / .92) !important; }
+:root[data-theme='light'] .bg-dark-950\/80 { background-color: rgb(248 250 252 / .92) !important; }
+:root[data-theme='light'] .bg-dark-950\/85 { background-color: rgb(248 250 252 / .95) !important; }
+:root[data-theme='light'] .bg-dark-950\/90 { background-color: #f8fafc !important; }
 :root[data-theme='light'] .bg-dark-950\/95 { background-color: #ffffff !important; }
+
+/* Gradient dark cards in light mode */
+:root[data-theme='light'] .from-dark-900\/90 {
+  --tw-gradient-from: #ffffff var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+:root[data-theme='light'] .to-dark-950\/90,
+:root[data-theme='light'] .to-dark-950\/95 {
+  --tw-gradient-to: #f1f5f9 var(--tw-gradient-to-position) !important;
+}
 
 /* Interactive Hover States */
 :root[data-theme='light'] .hover\:bg-dark-800:hover { background-color: #e2e8f0 !important; }
@@ -39,17 +57,39 @@
   border-color: #cbd5e1 !important;
 }
 :root[data-theme='light'] .divide-dark-700 > :not([hidden]) ~ :not([hidden]),
-:root[data-theme='light'] .divide-dark-800 > :not([hidden]) ~ :not([hidden]) {
+:root[data-theme='light'] .divide-dark-800 > :not([hidden]) ~ :not([hidden]),
+:root[data-theme='light'] .divide-dark-800\/80 > :not([hidden]) ~ :not([hidden]) {
   border-color: #cbd5e1 !important;
 }
 
-/* Typography (excluding code blocks) */
+/* Typography (excluding code blocks and colored primary CTA buttons/badges) */
 :root[data-theme='light'] :not(pre):not(code).text-white { color: #0f172a !important; }
+:root[data-theme='light'] a[class*='bg-moro-500'].text-white,
+:root[data-theme='light'] button[class*='bg-moro-500'].text-white,
+:root[data-theme='light'] a[class*='from-moro-500'].text-white,
+:root[data-theme='light'] button[class*='from-moro-500'].text-white,
+:root[data-theme='light'] .bg-gradient-to-br.text-white,
+:root[data-theme='light'] .bg-gradient-to-r.text-white {
+  color: #ffffff !important;
+}
 :root[data-theme='light'] :not(pre):not(code).text-gray-100,
 :root[data-theme='light'] :not(pre):not(code).text-gray-200,
 :root[data-theme='light'] :not(pre):not(code).text-gray-300 { color: #1e293b !important; }
 :root[data-theme='light'] :not(pre):not(code).text-gray-400 { color: #475569 !important; }
 :root[data-theme='light'] :not(pre):not(code).text-gray-500 { color: #64748b !important; }
+
+/* Improve pastel accent contrast on light surfaces (outside dark <pre> terminals) */
+:root[data-theme='light'] :not(pre).text-cyan-200,
+:root[data-theme='light'] :not(pre).text-cyan-300 { color: #0e7490 !important; }
+:root[data-theme='light'] :not(pre).text-sky-300 { color: #0369a1 !important; }
+:root[data-theme='light'] :not(pre).text-emerald-200,
+:root[data-theme='light'] :not(pre).text-emerald-300 { color: #047857 !important; }
+:root[data-theme='light'] :not(pre).text-amber-200,
+:root[data-theme='light'] :not(pre).text-amber-300 { color: #b45309 !important; }
+:root[data-theme='light'] :not(pre).text-red-200,
+:root[data-theme='light'] :not(pre).text-red-300 { color: #b91c1c !important; }
+:root[data-theme='light'] :not(pre).text-moro-300 { color: #0369a1 !important; }
+:root[data-theme='light'] :not(pre).text-moro-400 { color: #0284c7 !important; }
 
 /* Glass Cards and Overlays */
 :root[data-theme='light'] .glass-card {

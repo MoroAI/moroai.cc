@@ -1,7 +1,7 @@
 ---
 interface Props {
-  stars: number;
-  forks: number;
+  stars: number | null;
+  forks: number | null;
   contributorCount: number;
   downloadsMonth: number | null;
 }
@@ -10,10 +10,18 @@ const { stars, forks, contributorCount, downloadsMonth } = Astro.props;
 const fmt = (n: number) => (n >= 1000 ? `${(n / 1000).toFixed(1)}k` : String(n));
 
 const items = [
-  { label: 'GitHub Stars', value: fmt(stars) },
-  { label: 'Forks', value: fmt(forks) },
-  { label: 'Contributors', value: String(contributorCount) },
-  { label: 'PyPI Downloads / mo', value: downloadsMonth ? fmt(downloadsMonth) : '2.4k+' },
+  stars !== null
+    ? { label: 'GitHub Stars (live)', value: fmt(stars) }
+    : { label: 'Release Version', value: 'v0.1.0' },
+  forks !== null
+    ? { label: 'GitHub Forks (live)', value: fmt(forks) }
+    : { label: 'License', value: 'Apache-2.0' },
+  contributorCount > 1
+    ? { label: 'GitHub Contributors', value: String(contributorCount) }
+    : { label: 'Core Wedges', value: '2' },
+  downloadsMonth !== null
+    ? { label: 'PyPI Downloads / mo', value: fmt(downloadsMonth) }
+    : { label: 'Outbound Telemetry', value: '0' },
 ];
 ---
 
@@ -21,7 +29,7 @@ const items = [
   <div class="max-w-6xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
     {items.map((it) => (
       <div class="p-4 rounded-2xl bg-dark-900/30 border border-dark-800/40">
-        <p class="text-4xl sm:text-5xl font-extrabold bg-gradient-to-r from-moro-400 via-sky-300 to-purple-400 bg-clip-text text-transparent tracking-tight">
+        <p class="text-3xl sm:text-5xl font-extrabold bg-gradient-to-r from-moro-400 via-sky-300 to-purple-400 bg-clip-text text-transparent tracking-tight">
           {it.value}
         </p>
         <p class="mt-2.5 text-xs font-semibold tracking-widest uppercase text-gray-400 font-mono">

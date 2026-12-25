@@ -65,7 +65,7 @@ else:
       <strong>Format Ingestion & Normalization:</strong> Ingests JSONL, CSV, Parquet, or raw text directories. Messages are mapped into a unified schema <code>{`{role: "system"|"user"|"assistant", content: string}`}</code> with automatic schema validation and PII redaction.
     </li>
     <li>
-      <strong>Information Density Auditing:</strong> Calculates token entropy $H(X) = -\sum P(x) \log_2 P(x)$. Samples with repetitive token spam (e.g. garbled text or low-entropy loops) are flagged for removal.
+      <strong>Information Density Auditing:</strong> Calculates token entropy <code>H(X) = -sum(P(x) * log2(P(x)))</code>. Samples with repetitive token spam (e.g. garbled text or low-entropy loops) are flagged for review.
     </li>
     <li>
       <strong>Boundary Clustering & Partitioning:</strong> Samples are embedded using a local MiniLM/Qwen embedding model. Cosine similarity determines deduplication clusters, while the MI Guard tags protected boundary samples before performing deterministic 80/10/10 train/validation/test splits.
@@ -90,35 +90,38 @@ moro data report --compiled-dir ./data/compiled/
   </pre>
 
   <h2>Comparison: Naive Deduplication vs MoroAI MI Guard</h2>
+  <p class="text-xs text-gray-400">
+    Note: Exact tail-retention numbers are <em>not</em> claimed here — see the reproducible <a href="/benchmarks/">LexGLUE / LEDGAR benchmark protocol</a> for measured runs and failure modes.
+  </p>
   <div class="not-prose my-6 overflow-x-auto">
-    <table class="w-full text-xs text-left border-collapse border border-dark-800">
+    <table aria-label="Structural comparison of naive deduplication vs MoroAI MI Guard" class="w-full text-xs text-left border-collapse border border-dark-800">
       <thead>
         <tr class="bg-dark-950 text-gray-300 font-mono">
-          <th class="p-3 border border-dark-800">Metric / Capability</th>
-          <th class="p-3 border border-dark-800">Naive MinHash / Cosine</th>
-          <th class="p-3 border border-dark-800 text-cyan-400">MoroAI Epistemic Compiler</th>
+          <th scope="col" class="p-3 border border-dark-800">Metric / Capability</th>
+          <th scope="col" class="p-3 border border-dark-800">Naive MinHash / Cosine</th>
+          <th scope="col" class="p-3 border border-dark-800 text-cyan-400">MoroAI Epistemic Compiler</th>
         </tr>
       </thead>
       <tbody class="text-gray-400 font-mono">
         <tr class="border-b border-dark-800">
-          <td class="p-3 text-white">Rare Domain Fact Retention</td>
-          <td class="p-3 text-red-400">~18% (Discarded as outliers)</td>
-          <td class="p-3 text-emerald-400 font-bold">&gt;99.2% (MI Guard Protected)</td>
+          <th scope="row" class="p-3 text-white font-normal">Rare Domain Fact Retention</th>
+          <td class="p-3 text-gray-300">May prune rare outliers (benchmark pending)</td>
+          <td class="p-3 text-cyan-400">MI Guard override (can also rescue jargon spam — see /benchmarks/)</td>
         </tr>
         <tr class="border-b border-dark-800">
-          <td class="p-3 text-white">Boilerplate Pruning</td>
-          <td class="p-3 text-yellow-400">Partial (Threshold dependent)</td>
-          <td class="p-3 text-emerald-400 font-bold">Comprehensive Entropy Gated</td>
+          <th scope="row" class="p-3 text-white font-normal">Boilerplate Pruning</th>
+          <td class="p-3 text-gray-300">Threshold-dependent</td>
+          <td class="p-3 text-gray-300">Entropy + cosine threshold-dependent</td>
         </tr>
         <tr class="border-b border-dark-800">
-          <td class="p-3 text-white">Cryptographic Lineage</td>
-          <td class="p-3 text-red-400">None</td>
-          <td class="p-3 text-emerald-400 font-bold">SHA-256 Digest in SBOM</td>
+          <th scope="row" class="p-3 text-white font-normal">Provenance Hashing</th>
+          <td class="p-3 text-gray-400">Not built-in</td>
+          <td class="p-3 text-emerald-400">Unsigned SHA-256 digest in SBOM</td>
         </tr>
         <tr class="border-b border-dark-800">
-          <td class="p-3 text-white">PII Pre-Scanning</td>
-          <td class="p-3 text-red-400">Manual / External</td>
-          <td class="p-3 text-emerald-400 font-bold">Built-In Automatic Regex + NLP</td>
+          <th scope="row" class="p-3 text-white font-normal">PII Pre-Scanning</th>
+          <td class="p-3 text-gray-400">Manual / External</td>
+          <td class="p-3 text-emerald-400">Optional regex-based scan</td>
         </tr>
       </tbody>
     </table>

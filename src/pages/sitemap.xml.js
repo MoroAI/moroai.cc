@@ -3,6 +3,7 @@
 export async function GET() {
   const routes = [
     { url: '/', changefreq: 'daily', priority: 1.0 },
+    { url: '/benchmarks/', changefreq: 'weekly', priority: 0.9 },
     { url: '/features/', changefreq: 'weekly', priority: 0.9 },
     { url: '/pricing/', changefreq: 'monthly', priority: 0.8 },
     { url: '/about/', changefreq: 'monthly', priority: 0.7 },

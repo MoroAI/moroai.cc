@@ -1,31 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { Tag, Sparkles, CheckCircle2, GitCommit, ArrowUpRight } from 'lucide-react';
+import { Tag, CheckCircle2, ArrowUpRight, Lock } from 'lucide-react';
 
 const title = 'Changelog & Releases — MoroAI Updates';
-const description = 'Track version releases, new features, and technical enhancements to the MoroAI local model adaptation engine.';
+const description =
+  'Release notes and v0.1.0 scope-freeze policy for MoroAI: MI Guard data hygiene, deterministic eval gates, and SHA-256 SBOM provenance.';
 
-const releases = [
-  {
-    version: 'v0.1.0',
-    date: 'September 2026',
-    title: 'The Sovereign AI Foundation Release',
-    tag: 'Latest Production Release',
-    summary:
-      'The initial general availability release of the MoroAI local model adaptation platform. Assembles 19 subsystems into a single executable runtime with 414 passing unit and integration tests.',
-    features: [
-      'Epistemic Data Compiler with Shannon entropy filtering and MI Guard edge-case protection',
-      'Hardware-aware Recipe Predictor with pre-flight VRAM memory simulation',
-      '5-step self-healing training engine with autonomous OOM recovery and loss rollback',
-      'Multi-layered evaluation suite with deterministic gates, LLM judges, and Wasserstein drift bounds',
-      'Cryptographic Release Governance generating signed Software Bills of Materials (SBOM)',
-      'Mission Control reactive web dashboard with dataset drag-and-drop and live telemetry',
-      'Closed-loop DPO Feedback Flywheel for continuous local model alignment',
-      'One-click Ollama export with GGUF quantization (Q4_K_M, Q8_0)',
-      'Published on PyPI as moroai==0.1.0 with verified wheel distributions',
-    ],
-    githubRelease: 'https://github.com/moroai/moro/releases/tag/v0.1.0',
-  },
+const coreWedges = [
+  'MI Guard data curation (PPMI + entropy scoring to flag and preserve rare domain edge cases during deduplication)',
+  'Multi-layer eval harness with deterministic regex/JSON schema assertions and Wasserstein drift checks',
+  'Cryptographic SBOM manifest linking SHA-256 hashes across dataset → recipe → adapter weights',
+];
+
+const reliabilityLayer = [
+  'Analytical pre-flight VRAM estimator for single-GPU QLoRA/LoRA configs (verify peak on actual hardware)',
+  'Optional 5-step OOM recovery wrapper for Moro’s built-in local trainer',
+];
+
+const optionalUtilities = [
+  'Local Ollama / GGUF export helper',
+  'DPO preference-pair mining CLI utility',
+  'Local Mission Control web dashboard and plugin entry-points',
+  'Published on PyPI as moroai==0.1.0 under Apache-2.0',
 ];
 ---
 
@@ -33,7 +29,7 @@ const releases = [
   <div class="pt-32 pb-24">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       {/* Header */}
-      <div class="text-center max-w-2xl mx-auto mb-20">
+      <div class="text-center max-w-2xl mx-auto mb-14">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-moro-500/10 border border-moro-500/20 text-moro-400 text-xs font-semibold uppercase tracking-wider mb-6">
           <Tag class="w-3.5 h-3.5" />
           <span>Release History</span>
@@ -42,52 +38,97 @@ const releases = [
           Changelog
         </h1>
         <p class="text-base sm:text-lg text-gray-300">
-          Continuous improvements, new deployment targets, and engine stability updates.
+          Current release status and scope-freeze policy.
         </p>
       </div>
 
-      {/* Release Timeline */}
-      <div class="space-y-12">
-        {releases.map((rel) => (
-          <div class="rounded-3xl border border-dark-800 bg-dark-900/60 p-8 sm:p-10 backdrop-blur-xl shadow-xl">
-            <div class="flex flex-wrap items-center justify-between gap-4 border-b border-dark-800 pb-6 mb-6">
-              <div>
-                <div class="flex items-center gap-3 mb-2">
-                  <span class="text-2xl font-black text-white">{rel.version}</span>
-                  <span class="text-xs font-mono font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">
-                    {rel.tag}
-                  </span>
-                </div>
-                <div class="text-xs text-gray-400 font-mono">{rel.date}</div>
-              </div>
+      {/* v0.1.0 Feature Freeze Policy */}
+      <div class="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6 mb-10 flex items-start gap-3">
+        <Lock class="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+        <div class="text-sm text-gray-300 leading-relaxed">
+          <strong class="text-white">v0.1.0 Feature Freeze Policy:</strong> No new subsystems will
+          be added past v0.1.0 until either (1) external engineers validate and file feedback from
+          the reproducible <a href="/benchmarks/" class="text-amber-300 hover:underline">LexGLUE / LEDGAR benchmark</a>,
+          or (2) the eval gate and SHA-256 SBOM provenance layer see real production audit usage.
+        </div>
+      </div>
 
-              <a
-                href={rel.githubRelease}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-xs font-semibold text-white border border-dark-700 transition-colors"
-              >
-                <span>View Release on GitHub</span>
-                <ArrowUpRight class="w-3.5 h-3.5" />
-              </a>
+      {/* Release Card */}
+      <div class="rounded-3xl border border-dark-800 bg-dark-900/60 p-8 sm:p-10 backdrop-blur-xl shadow-xl space-y-8">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-dark-800 pb-6">
+          <div>
+            <div class="flex flex-wrap items-center gap-3 mb-2">
+              <span class="text-2xl font-black text-white">v0.1.0</span>
+              <span class="text-xs font-mono font-bold text-amber-300 bg-amber-500/10 border border-amber-500/25 px-2.5 py-1 rounded-full">
+                Scope-Frozen Release
+              </span>
             </div>
+            <div class="text-xs text-gray-400 font-mono">September 2026</div>
+          </div>
 
-            <h3 class="text-xl font-bold text-white mb-3">{rel.title}</h3>
-            <p class="text-sm text-gray-300 leading-relaxed mb-6">{rel.summary}</p>
+          <a
+            href="https://github.com/moroai/moro/releases/tag/v0.1.0"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-xs font-semibold text-white border border-dark-700 transition-colors"
+          >
+            <span>View Release on GitHub</span>
+            <ArrowUpRight class="w-3.5 h-3.5" />
+          </a>
+        </div>
 
-            <h4 class="text-xs font-mono uppercase tracking-wider text-gray-400 font-bold mb-4">
-              Highlights & Shipped Modules
+        <div>
+          <h3 class="text-xl font-bold text-white mb-3">Initial Public Release (Scope-Frozen)</h3>
+          <p class="text-sm text-gray-300 leading-relaxed">
+            v0.1.0 ships the core data-hygiene and audit provenance tools along with optional local
+            training and serving utilities. Moving forward, maintenance concentrates on the two core
+            wedges designed to sit on top of TRL, Unsloth, Axolotl, and LLaMA-Factory.
+          </p>
+        </div>
+
+        <div class="space-y-6">
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-cyan-400 font-bold mb-3">
+              Core Wedges (Primary Focus)
             </h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-              {rel.features.map((feat) => (
-                <div class="flex items-start gap-2.5 text-gray-300 bg-dark-950/80 p-3 rounded-xl border border-dark-800/80">
-                  <CheckCircle2 class="w-4 h-4 text-moro-400 shrink-0 mt-0.5" />
+            <div class="grid grid-cols-1 gap-2.5 text-xs sm:text-sm">
+              {coreWedges.map((feat) => (
+                <div class="flex items-start gap-2.5 text-gray-200 bg-dark-950/80 p-3.5 rounded-xl border border-cyan-500/20">
+                  <CheckCircle2 class="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
                   <span>{feat}</span>
                 </div>
               ))}
             </div>
           </div>
-        ))}
+
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-sky-400 font-bold mb-3">
+              Reliability Layer (Supporting)
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+              {reliabilityLayer.map((feat) => (
+                <div class="flex items-start gap-2.5 text-gray-300 bg-dark-950/80 p-3.5 rounded-xl border border-dark-800">
+                  <CheckCircle2 class="w-4 h-4 text-sky-400 shrink-0 mt-0.5" />
+                  <span>{feat}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h4 class="text-xs font-mono uppercase tracking-wider text-gray-400 font-bold mb-3">
+              Optional v0.1.0 Utilities (Maintenance Only)
+            </h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              {optionalUtilities.map((feat) => (
+                <div class="flex items-start gap-2.5 text-gray-400 bg-dark-950/60 p-3 rounded-xl border border-dark-800/80">
+                  <CheckCircle2 class="w-4 h-4 text-gray-500 shrink-0 mt-0.5" />
+                  <span>{feat}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

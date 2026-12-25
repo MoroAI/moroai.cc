@@ -4,7 +4,7 @@ import SampleData from '../../../components/docs/SampleData.astro';
 import { ArrowRight, Stethoscope, CheckCircle2, Terminal, Shield, FileText } from 'lucide-react';
 
 const title = 'Medical Q&A System — MoroAI Cookbook';
-const description = 'Build a HIPAA-compatible medical question-answering model that runs entirely on-premise with MI Guard clinical terminology preservation.';
+const description = 'Example workflow for training a local medical Q&A model with MI Guard terminology preservation and local-only serving (not HIPAA legal certification).';
 ---
 
 <DocsLayout title={title} description={description} currentSlug="/docs/cookbook/medical-qa/">
@@ -14,7 +14,7 @@ const description = 'Build a HIPAA-compatible medical question-answering model t
     </span>
     <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight">Medical Q&A System</h1>
     <p class="text-gray-400 text-base mt-2">
-      Train clinically-grounded Q&A models on private guidelines, drug monographs, and de-identified notes with guaranteed on-premise HIPAA isolation.
+      Example workflow for adapting clinical Q&amp;A models locally on de-identified notes and guidelines. Note: local execution helps keep data on-premise, but MoroAI does <strong>not</strong> constitute legal HIPAA compliance certification.
     </p>
   </div>
 
@@ -53,7 +53,7 @@ version: "1.0.0"
 dataset:
   source: ./data/raw/clinical_corpus.jsonl
   format: jsonl
-  pii_scan: true                      # Mandatory HIPAA pre-flight scanner
+  pii_scan: true                      # Optional regex PII scan (not a compliance guarantee)
   mi_guard_threshold: 0.82            # Preserves rare medical outlier terms
   dedup_threshold: 0.92
 
@@ -110,7 +110,7 @@ moro release export --run-id best --version v1.0.0 --quant Q4_K_M
 moro release deploy --target ollama --version v1.0.0 --name clinical-qa
   </pre>
 
-  <h2>HIPAA & Sovereign Deployment Checklist</h2>
+  <h2>On-Premise Security Checklist (Informational)</h2>
   <div class="not-prose my-6 rounded-2xl border border-dark-800 bg-dark-900/60 p-5 space-y-3 text-sm text-gray-300 font-sans">
     <div class="flex items-center gap-2.5">
       <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0" />

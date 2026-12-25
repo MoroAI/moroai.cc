@@ -89,8 +89,8 @@ moro train
 ✓ Hardware detected: NVIDIA GeForce RTX 4070 (12GB)
 ✓ Recipe generated: lora_r=16, lr=2e-4, batch=2, accum=8
 ✓ Training started: run_1234567890
-✓ Step 50/100 | Loss: 1.42 | VRAM: 6.2GB
-✓ Training completed in 45s (Zero OOM)
+[example] Step 50/100 | Loss: <loss> | VRAM: <vram>
+[example] Training complete
   </pre>
 
   <h2>Step 6: Deploy to Ollama (30 seconds)</h2>
@@ -130,7 +130,7 @@ curl http://localhost:11434/api/generate -d '{
         <span>Hardware Aware</span>
       </div>
       <p class="text-gray-400 text-xs">
-        An optimal LoRA recipe was synthesized to guarantee zero out-of-memory crashes on your GPU.
+        A starting LoRA recipe was estimated from detected hardware specs — verify actual peak VRAM on your GPU.
       </p>
     </div>
 
@@ -147,10 +147,10 @@ curl http://localhost:11434/api/generate -d '{
     <div class="p-4 rounded-xl bg-dark-950 border border-dark-800">
       <div class="flex items-center gap-2 mb-1.5 text-emerald-400 font-bold text-xs">
         <Check class="w-4 h-4" />
-        <span>100% Private</span>
+        <span>Local-First Execution</span>
       </div>
       <p class="text-gray-400 text-xs">
-        Zero tokens, weights, or logs left your workstation. Complete data sovereignty achieved.
+        No built-in cloud telemetry. Runs locally on your workstation or VPC.
       </p>
     </div>
   </div>

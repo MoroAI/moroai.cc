@@ -23,26 +23,27 @@ const description = 'Understand the vision, architecture, and core problem solve
     <strong>MoroAI</strong> is an open-source, local-first model adaptation foundry. It transforms proprietary documents, customer interaction logs, code repositories, and structured databases into dependable, fine-tuned language models on consumer hardware.
   </p>
 
+  <h2>Works Alongside Your Existing Trainer</h2>
   <p>
-    Existing tools like Axolotl, Unsloth, or LLaMA-Factory provide scripts for running backpropagation, but leave data curation, hardware sizing, evaluation, and release governance to manual guesswork. MoroAI automates the entire lifecycle end-to-end:
+    Mature trainers — <strong>TRL</strong>, <strong>Unsloth</strong>, <strong>Axolotl</strong>, and <strong>LLaMA-Factory</strong> — already do an excellent job running backpropagation, Triton/QLoRA kernels, multi-GPU configs, and model exports. MoroAI does not try to replace them. Instead, it adds a thin local reliability, data-hygiene, and audit layer around them:
   </p>
 
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 not-prose my-6">
-    <div class="p-5 rounded-2xl bg-dark-950 border border-dark-800">
-      <div class="font-bold text-white mb-1">1. Epistemic Data Curation</div>
-      <p class="text-xs text-gray-400">Protects rare domain corner cases with Mutual Information Guard while filtering redundant noise.</p>
+    <div class="p-5 rounded-2xl bg-dark-950 border border-cyan-500/30">
+      <div class="font-bold text-white mb-1">1. MI Guard Data Hygiene (Core Wedge)</div>
+      <p class="text-xs text-gray-400">Flags rare domain edge cases with PPMI/entropy checks during deduplication so they are audited instead of silently pruned.</p>
+    </div>
+    <div class="p-5 rounded-2xl bg-dark-950 border border-emerald-500/30">
+      <div class="font-bold text-white mb-1">2. Eval Gates + SHA-256 SBOM (Core Wedge)</div>
+      <p class="text-xs text-gray-400">Runs deterministic regex/JSON checks and drift detection, then writes a SHA-256 manifest linking dataset → recipe → weights.</p>
     </div>
     <div class="p-5 rounded-2xl bg-dark-950 border border-dark-800">
-      <div class="font-bold text-white mb-1">2. Zero-OOM Hardware Prediction</div>
-      <p class="text-xs text-gray-400">Simulates activation and gradient memory before launch, guaranteeing zero Out-Of-Memory crashes.</p>
+      <div class="font-bold text-white mb-1">3. Pre-Flight VRAM Estimation (Supporting)</div>
+      <p class="text-xs text-gray-400">Analytical estimate of weight, optimizer, and activation memory before launch to catch obvious misconfigurations early.</p>
     </div>
     <div class="p-5 rounded-2xl bg-dark-950 border border-dark-800">
-      <div class="font-bold text-white mb-1">3. Self-Healing Training</div>
-      <p class="text-xs text-gray-400">5-step autonomous recovery engine that catches spikes, clears caches, and resumes without data loss.</p>
-    </div>
-    <div class="p-5 rounded-2xl bg-dark-950 border border-dark-800">
-      <div class="font-bold text-white mb-1">4. Instant Ollama & GGUF Release</div>
-      <p class="text-xs text-gray-400">One-command quantize and deploy with full cryptographic Software Bill of Materials (SBOM).</p>
+      <div class="font-bold text-white mb-1">4. Optional OOM Recovery Wrapper (Supporting)</div>
+      <p class="text-xs text-gray-400">Multi-step fallback recovery when running Moro’s optional local QLoRA loop instead of TRL, Unsloth, or Axolotl.</p>
     </div>
   </div>
 

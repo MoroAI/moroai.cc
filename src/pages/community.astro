@@ -12,8 +12,8 @@ import {
   Code2
 } from 'lucide-react';
 
-const title = 'Community & Contributing — MoroAI Sovereign AI Project';
-const description = 'Join the MoroAI open-source movement on Discord and GitHub. Explore good first issues, contribute plugins, and build the future of local-first AI.';
+const title = 'Community & Contributing — MoroAI (Apache-2.0)';
+const description = 'Submit independent benchmark runs, report issues, or send pull requests on GitHub for MoroAI v0.1.0.';
 
 const channels = [
   {
@@ -73,7 +73,7 @@ const areas = [
           <span>Global Community</span>
         </div>
         <h1 class="text-4xl sm:text-6xl font-black text-white tracking-tight mb-6">
-          Build Together. <span class="bg-gradient-to-r from-moro-400 via-sky-300 to-purple-400 bg-clip-text text-transparent">Stay Sovereign.</span>
+          Contribute Benchmarks <span class="bg-gradient-to-r from-moro-400 via-sky-300 to-purple-400 bg-clip-text text-transparent">&amp; Bug Fixes.</span>
         </h1>
         <p class="text-lg text-gray-300 leading-relaxed">
           MoroAI is created by and for machine learning practitioners, privacy engineers,
@@ -92,7 +92,7 @@ const areas = [
                   <Icon class="w-6 h-6" />
                 </div>
                 <h3 class="text-xl font-bold text-white mb-2">{c.title}</h3>
-                <p class="text-sm text-gray-400 leading-relaxed mb-6">{c.desc || c.description}</p>
+                <p class="text-sm text-gray-400 leading-relaxed mb-6">{c.description}</p>
               </div>
               <a
                 href={c.link}
@@ -124,7 +124,7 @@ const areas = [
               <ol class="list-decimal list-inside text-gray-400 space-y-1 pl-2">
                 <li>Fork the repository on GitHub</li>
                 <li>Create a virtualenv and install with editable dev extras: <code class="text-moro-400">pip install -e '.[dev,train]'</code></li>
-                <li>Run test suite: <code class="text-moro-400">pytest</code> (All 414 tests passing)</li>
+                <li>Run test suite: <code class="text-moro-400">pytest</code></li>
                 <li>Submit your pull request with descriptive tests</li>
               </ol>
             </div>

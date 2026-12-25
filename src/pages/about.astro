@@ -35,8 +35,8 @@ const [repo, contributors, pypi] = await Promise.all([
 ]);
 
 const stats = {
-  stars: repo?.stargazers_count ?? 128,
-  forks: repo?.forks_count ?? 14,
+  stars: repo?.stargazers_count ?? null,
+  forks: repo?.forks_count ?? null,
   contributorCount: contributors?.length ? contributors.length : 1,
   downloadsMonth: pypi?.data?.last_month ?? null,
 };
@@ -52,7 +52,7 @@ if (people.length === 0) {
     {
       login: 'aljagne',
       avatar: 'https://github.com/aljagne.png?size=240',
-      contributions: 42,
+      contributions: 0,
     },
   ];
 }
@@ -74,24 +74,24 @@ const values = [
   },
   {
     icon: Shield,
-    title: 'Self-Healing Engineering',
+    title: 'Fail-Loudly Reliability',
     description:
-      'Tools shouldn’t crash overnight after 8 hours of training. We engineer systems with automated OOM recovery, loss divergence rollbacks, and deterministic gates.',
+      'Tools should estimate memory before launching and record explicit audit trails when rules pass or fail — never silently discard rare edge cases.',
     link: '/docs/concepts/training-engine',
   },
   {
     icon: Terminal,
-    title: 'Radical Open Source',
+    title: 'Verifiable Open Source',
     description:
-      'Permissive Apache 2.0 licensing, zero telemetry by default, and cryptographic bills of materials ensuring verifiable, reproducible model provenance.',
+      'Apache-2.0 licensing, zero telemetry by default, reproducible benchmark scripts, and SHA-256 manifests linking data, recipe, and weights.',
     link: '/docs/concepts/governance',
   },
 ];
 ---
 
 <BaseLayout
-  title="About MoroAI — The People & Principles Behind Local-First AI"
-  description="MoroAI was created by aljagne in 2026 and is now stewarded by an open community. Learn our mission, principles, governance, and the people building private AI infrastructure."
+  title="About MoroAI — Why We Build Data Hygiene & Audit Provenance"
+  description="MoroAI is an Apache-2.0 open-source project created and maintained by @aljagne. Focused on MI Guard data curation, deterministic eval gates, and SHA-256 provenance SBOMs."
 >
   <div class="pt-28 pb-24 overflow-hidden">
     <!-- 1. Hero -->
@@ -124,7 +124,7 @@ const values = [
           Deploying specialized AI had become synonymous with shipping confidential proprietary data to third-party cloud APIs. For sensitive domains — legal jurisprudence, healthcare records, financial ledgers, and proprietary source code — this trade-off was unacceptable.
         </p>
         <p>
-          Simultaneously, open-source fine-tuning tooling was notoriously fragile. Engineers spent days tweaking hyperparameters, only to have scripts abort at 95% progress due to sudden CUDA Out of Memory spikes.
+          Simultaneously, assembling data hygiene, pre-flight memory checks, deterministic eval gates, and SHA-256 provenance across mature trainers still required ad-hoc glue scripts.
         </p>
 
         <!-- Pull-quote break -->
@@ -133,7 +133,7 @@ const values = [
         </blockquote>
 
         <p class="text-white font-medium">
-          MoroAI was born to eliminate this fragility. By uniting information-theoretic data compilation with pre-flight hardware memory modeling and automated self-healing execution, MoroAI turns consumer workstations into rock-solid AI model foundries.
+          Instead of competing with mature training engines like TRL, Unsloth, or Axolotl, MoroAI focuses on being the thin local data-hygiene, evaluation gate, and SHA-256 provenance layer around them.
         </p>
       </div>
     </section>
@@ -201,9 +201,9 @@ const values = [
         <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-moro-500/10 border border-moro-500/20 text-moro-400 text-xs font-semibold uppercase tracking-wider mb-4">
           Open Source
         </span>
-        <h3 class="text-3xl font-extrabold text-white mb-3 tracking-tight">Join the Movement</h3>
+        <h3 class="text-3xl font-extrabold text-white mb-3 tracking-tight">Run the Benchmark or Open an Issue</h3>
         <p class="text-gray-400 text-sm sm:text-base max-w-xl mx-auto mb-10 leading-relaxed">
-          MoroAI is developed entirely in public. We welcome contributors, security researchers, ML engineers, and curious builders.
+          Independent benchmark logs (especially failure cases where MI Guard hurts) are the most helpful contribution right now.
         </p>
 
         <div class="flex flex-wrap items-center justify-center gap-4">
